@@ -24,6 +24,16 @@ Personal academic website of Miguel Reis Orcinha. It is plain HTML, CSS and Java
 
 Rules the site applies: proceedings are shown only when your name is in the author list, AMS Collaboration papers are hidden until the visitor turns them on, and the Talks page lists only talks where you are the first author, leaving out collaboration meetings.
 
+## Visitor statistics
+
+Visits are counted with [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/), which is free, sets no cookies and stores nothing in the visitor's browser, so no cookie banner is needed. The site does not need to move to Cloudflare.
+
+1. Create a free account at https://dash.cloudflare.com/sign-up.
+2. In the dashboard open **Analytics & Logs → Web Analytics**, choose **Add a site**, enter `miguelorcinha.github.io` and click **Done**.
+3. Cloudflare shows a JS snippet containing `data-cf-beacon='{"token": "abc123..."}'`. Copy only the token (the long code in quotes) into `analyticsToken:` in `content/config.js`, then publish.
+
+Stats appear in the same Web Analytics page within a few minutes of the first visit. Visits from `localhost` previews are never counted. Visitors who use strict ad blockers are not counted either, so treat the numbers as a lower bound.
+
 ## Preview on your computer
 
 The page loads the .bib files, which browsers refuse to do from a file opened directly. Start a small local server in this folder instead:

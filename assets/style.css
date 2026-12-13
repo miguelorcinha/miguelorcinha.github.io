@@ -1,16 +1,20 @@
-/* Colours and fonts. Change these to restyle the whole site. */
+/* Colours and fonts. Change these to restyle the whole site.
+   Palette: "Heliopause · Sand" (chosen December 2026). The hero animation reads
+   --sun, --sun2, --ion and --mute too, so it follows any change here. */
 :root {
-  --bg: #0b1020;      /* page background (deep space) */
-  --bg2: #111833;     /* cards and panels */
-  --fg: #e8ebf4;      /* main text */
-  --mute: #97a0bd;    /* secondary text */
-  --line: #232c4d;    /* dividers */
-  --sun: #f0a55b;     /* accent: the Sun (matches the logo dot) */
-  --sun2: #ffcf7a;    /* lighter accent */
-  --ion: #6fb6ff;     /* links: cosmic rays */
-  --t-modulation: #f0a55b;
-  --t-variability: #6fb6ff;
-  --t-ams: #b99bff;
+  --bg: #10161a;      /* page background (slate) */
+  --bg2: #172026;     /* cards and panels */
+  --fg: #e6ecef;      /* main text */
+  --mute: #9ea3a3;    /* secondary text */
+  --line: #29333a;    /* dividers */
+  --sun: #d98e5f;     /* accent: copper Sun */
+  --sun2: #e8d3a3;    /* highlight: sand */
+  --ion: #e8d3a3;     /* links and cosmic rays: sand */
+  --on-sun: #1d0d03;  /* text on accent-coloured buttons */
+  --btn-bg: rgba(23, 32, 38, .7);
+  --t-modulation: #d98e5f;
+  --t-variability: #e8d3a3;
+  --t-ams: #8fb8c9;
 
   --display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
   --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -49,9 +53,9 @@ h1 { font-family: var(--display); font-weight: 500; font-size: clamp(2.3rem, 5.5
 .lead { font-size: 1.15rem; max-width: 40ch; margin: 0 0 24px; }
 .lead em { font-style: normal; color: var(--sun2); }
 .cta { display: flex; gap: 10px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--line); text-decoration: none; font-size: 14px; background: rgba(17, 24, 51, .7); }
+.btn { display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--line); text-decoration: none; font-size: 14px; background: var(--btn-bg); }
 .btn:hover { border-color: var(--mute); }
-.btn.primary { background: var(--sun); color: #1a1205; border-color: var(--sun); font-weight: 600; }
+.btn.primary { background: var(--sun); color: var(--on-sun); border-color: var(--sun); font-weight: 600; }
 .aff { font-family: var(--mono); font-size: 12px; color: var(--mute); display: flex; gap: 6px 18px; flex-wrap: wrap; }
 
 
@@ -80,7 +84,7 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; margin: 0 0
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .chip { font: inherit; font-size: 13px; border: 1px solid var(--line); background: transparent; color: var(--mute); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
 .chip:hover { color: var(--fg); }
-.chip[aria-pressed="true"] { border-color: var(--sun); color: var(--fg); background: rgba(244, 167, 59, .12); }
+.chip[aria-pressed="true"] { border-color: var(--sun); color: var(--fg); background: color-mix(in srgb, var(--sun) 12%, transparent); }
 .count { font-family: var(--mono); font-size: 12px; color: var(--mute); margin: 12px 0 18px; }
 .ylist { display: flex; flex-direction: column; }
 .yrow { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 18px; border-top: 1px solid var(--line); padding-block: 16px; }

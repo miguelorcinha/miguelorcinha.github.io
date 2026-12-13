@@ -21,6 +21,11 @@ window.SITE = {
 
   cv: "files/cv_morcinha_20261112.pdf",
 
+  // Visitor counting with Cloudflare Web Analytics (free, no cookies).
+  // Paste the token from your Cloudflare snippet here, the part after "token":
+  // Leave it "" to turn counting off. See README.md, "Visitor statistics".
+  analyticsToken: "",
+
   // Profile links shown in the footer and the contact section. Leave url empty to hide one.
   links: [
     { label: "Google Scholar", url: "https://scholar.google.com/citations?user=Xp7cCeIAAAAJ" },

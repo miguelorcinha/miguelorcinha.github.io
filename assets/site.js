@@ -314,6 +314,10 @@
     const cv = $("sky"), ctx = cv.getContext("2d");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let W = 0, H = 0, parts = [], raf = 0; const t0 = performance.now();
+    // Colours come from the CSS variables at the top of assets/style.css.
+    const css = getComputedStyle(document.documentElement);
+    const rgb = (name) => { const h = css.getPropertyValue(name).trim().replace("#", ""); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).join(","); };
+    const C = { glow: rgb("--sun"), lines: rgb("--mute"), ray: rgb("--ion"), core: css.getPropertyValue("--sun2").trim() };
     function size() {
       const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
       W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
@@ -323,20 +327,20 @@
       const cx = W * 0.92, cy = Math.max(120, H * 0.18), rot = (now - t0) / 60000, R = Math.max(W, H);
       ctx.clearRect(0, 0, W, H);
       const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.6);
-      g.addColorStop(0, "rgba(244,167,59,.35)"); g.addColorStop(0.25, "rgba(244,167,59,.08)"); g.addColorStop(1, "rgba(11,16,32,0)");
+      g.addColorStop(0, `rgba(${C.glow},.32)`); g.addColorStop(0.25, `rgba(${C.glow},.08)`); g.addColorStop(1, `rgba(${C.glow},0)`);
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.lineWidth = 1;
       for (let k = 0; k < 8; k++) {
         ctx.beginPath();
         for (let s = 0; s <= 1; s += 0.01) { const r = s * R * 1.3, th = k * Math.PI / 4 + rot + r / 260; const x = cx - Math.cos(th) * r, y = cy + Math.sin(th) * r; s ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-        ctx.strokeStyle = "rgba(151,160,189,.13)"; ctx.stroke();
+        ctx.strokeStyle = `rgba(${C.lines},.13)`; ctx.stroke();
       }
       parts.forEach((p) => {
         if (!reduce) { p.r -= p.v; if (p.r < 20) p.r = R; }
         const x = cx - Math.cos(p.a) * p.r, y = cy + Math.sin(p.a) * p.r, x2 = cx - Math.cos(p.a) * (p.r + p.l), y2 = cy + Math.sin(p.a) * (p.r + p.l);
-        const lg = ctx.createLinearGradient(x, y, x2, y2); lg.addColorStop(0, "rgba(111,182,255,.7)"); lg.addColorStop(1, "rgba(111,182,255,0)");
+        const lg = ctx.createLinearGradient(x, y, x2, y2); lg.addColorStop(0, `rgba(${C.ray},.7)`); lg.addColorStop(1, `rgba(${C.ray},0)`);
         ctx.strokeStyle = lg; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke();
       });
-      ctx.fillStyle = "#ffcf7a"; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, 7); ctx.fill();
+      ctx.fillStyle = C.core; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, 7); ctx.fill();
     }
     function loop(n) { draw(n); if (!reduce) raf = requestAnimationFrame(loop); }
     size(); loop(performance.now());
@@ -368,8 +372,21 @@
     if (topicKeys.includes(h)) { state.topic = h; state.kind = "all"; if (h === "ams") state.collab = true; }
   }
 
+  // Visitor counting (Cloudflare Web Analytics). Only runs when SITE.analyticsToken is set in
+  // content/config.js, and never on a local preview, so your own testing isn't counted.
+  function analytics() {
+    const token = (SITE.analyticsToken || "").trim();
+    if (!/^[a-z0-9]{16,}$/i.test(token) || location.protocol === "file:" || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)) return;
+    const s = document.createElement("script");
+    s.defer = true;
+    s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    s.dataset.cfBeacon = JSON.stringify({ token });
+    document.body.appendChild(s);
+  }
+
   renderChrome();
   fill();
+  analytics();
   fitLabel();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLabel);
   sky();
