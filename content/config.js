@@ -30,12 +30,24 @@ window.SITE = {
   links: [
     { label: "Google Scholar", url: "https://scholar.google.com/citations?user=Xp7cCeIAAAAJ" },
     { label: "INSPIRE-HEP",    url: "https://inspirehep.net/literature?sort=mostrecent&size=25&page=1&q=orcinha" },
-    { label: "ORCID",          url: "" },
+    { label: "ORCID",          url: "https://orcid.org/0000-0003-1874-2144" },
     { label: "GitHub",         url: "https://github.com/miguelorcinha" },
     { label: "LinkedIn",       url: "" },
     { label: "AMS profile",    url: "https://ams02.space/collaboration/collaborator/miguel-reis-orcinha" }
   ],
   email: "",   // e.g. "name [at] pg.infn.it". Leave empty to hide.
+
+  // The About page (about.html, linked as "About" in the top bar).
+  // Each string in `paragraphs` becomes one paragraph.
+  about: {
+    tagline: "Astroparticle physicist",
+    photo: "images/portrait.jpg",
+    paragraphs: [
+      "Every second, particles from far beyond the Solar System hit the top of Earth's atmosphere. They have travelled for millions of years, yet the very last stretch of the trip, through the Sun's heliosphere and Earth's magnetic field, still changes how many of them arrive. Working out how and why is what gets me excited about physics.",
+      "I've been part of the Alpha Magnetic Spectrometer (AMS) Collaboration since 2013. AMS-02 is a particle detector on the International Space Station. What I enjoy most is following the cosmic rays the whole way. First I pick them out of the raw AMS-02 data and turn them into precise flux measurements. Then I model how they travel through the heliosphere. Finally, I look for rhythms and delays in years of high-cadence flux data, using Fourier, wavelet and Hilbert methods. Today I do this as a postdoc at INFN Perugia.",
+      "I love sharing physics just as much. At Instituto Superior Técnico in Lisbon I taught Computational Physics and other courses."
+    ]
+  },
 
   researchIntro: "Three connected lines of work, from measuring the flux to predicting it.",
 

@@ -64,6 +64,12 @@ section.s { padding-block: 64px; border-bottom: 1px solid var(--line); scroll-ma
 h2 { font-family: var(--display); font-weight: 500; font-size: 2rem; margin: 0 0 6px; }
 .sub { color: var(--mute); margin: 0 0 28px; max-width: 60ch; }
 
+/* ---------- About ---------- */
+.about { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; align-items: start; }
+.about img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
+.about p { max-width: 66ch; }
+.about #about-text p { margin: 0 0 14px; }
+
 /* ---------- Research tabs ---------- */
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 28px; overflow-x: auto; }
 .tabs button { font: inherit; font-size: 15px; background: none; border: 0; color: var(--mute); padding: 10px 14px; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
@@ -134,6 +140,8 @@ a.seeall:hover { text-decoration: underline; }
 
 @media (max-width: 760px) {
   .panel { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; gap: 24px; }
+  .about img { max-width: 180px; }
   .yrow { grid-template-columns: 1fr; gap: 6px; }
   .hero .inner { gap: 40px; }
 }

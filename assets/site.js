@@ -175,7 +175,7 @@
 
   const PAGE = document.body.dataset.page || "home";
   function renderChrome() {
-    const nav = [["research", "Research", "index.html#research"], ["publications", "Publications", "publications.html"], ["talks", "Talks", "talks.html"], ["cv", "CV", SITE.cv || "#"]];
+    const nav = [["about", "About", "about.html"], ["research", "Research", "index.html#research"], ["publications", "Publications", "publications.html"], ["talks", "Talks", "talks.html"], ["cv", "CV", SITE.cv || "#"]];
     const bar = $("site-bar");
     if (bar) bar.innerHTML = `<a class="brand" href="index.html"><img src="images/logo/mark_midnight_tight.svg" alt="" width="52" height="42"><span class="brand-text"><span class="brand-name">${esc(SITE.name)}</span><span class="brand-label">${esc(SITE.brandLabel || "")}</span></span></a>
       <nav aria-label="Pages">${nav.map(([k, l, h]) => `<a href="${esc(h)}"${k === PAGE ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
@@ -187,6 +187,10 @@
     document.querySelectorAll("[data-site]").forEach((el) => { el.textContent = SITE[el.dataset.site] || ""; });
     document.querySelectorAll("[data-site-href]").forEach((el) => { el.href = SITE[el.dataset.siteHref] || "#"; });
     if ($("lead")) $("lead").innerHTML = esc(SITE.lead).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    const about = SITE.about || {};
+    document.querySelectorAll("[data-site-about]").forEach((el) => { el.textContent = about[el.dataset.siteAbout] || ""; });
+    if ($("about-text")) $("about-text").innerHTML = (about.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("");
+    if ($("about-photo")) { if (about.photo) $("about-photo").src = about.photo; else $("about-photo").hidden = true; }
     if ($("affiliations")) $("affiliations").innerHTML = SITE.affiliations.map((a) => `<span>${esc(a)}</span>`).join("");
     const links = SITE.links.filter((l) => l.url).map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`);
     if (SITE.email) links.unshift(`<span>${esc(SITE.email)}</span>`);
