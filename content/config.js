@@ -24,7 +24,7 @@ window.SITE = {
   // Visitor counting with Cloudflare Web Analytics (free, no cookies).
   // Paste the token from your Cloudflare snippet here, the part after "token":
   // Leave it "" to turn counting off. See README.md, "Visitor statistics".
-  analyticsToken: "",
+  analyticsToken: "dd521d0df0444920956e482cd95de6d5",
 
   // Profile links shown in the footer and the contact section. Leave url empty to hide one.
   links: [
