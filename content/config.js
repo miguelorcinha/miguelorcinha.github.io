@@ -9,8 +9,11 @@ window.SITE = {
   brandLabel: "Astroparticle physics",   // small line under your name in the header
   eyebrow: "Astroparticle physics · Heliosphere · Space weather",
 
-  // The hero sentence. Wrap one word in *stars* to colour it.
-  lead: "I study how the Sun *modulates* the galactic cosmic rays that reach the Earth, using AMS-02 data from the International Space Station.",
+  // The big headline on the home page. Wrap one word in *stars* to colour it.
+  headline: "I study how the Sun *shapes* the cosmic rays that reach Earth.",
+
+  // The sentence under the headline.
+  lead: "Using more than a decade of AMS-02 data from the International Space Station, I measure, model and forecast how the cosmic-ray flux changes with solar activity.",
 
   // Affiliations under the hero.
   affiliations: [
@@ -32,10 +35,12 @@ window.SITE = {
     { label: "INSPIRE-HEP",    url: "https://inspirehep.net/literature?sort=mostrecent&size=25&page=1&q=orcinha" },
     { label: "ORCID",          url: "https://orcid.org/0000-0003-1874-2144" },
     { label: "GitHub",         url: "https://github.com/miguelorcinha" },
-    { label: "LinkedIn",       url: "" },
+    { label: "LinkedIn",       url: "https://www.linkedin.com/in/miguel-reis-orcinha" },
     { label: "AMS profile",    url: "https://ams02.space/collaboration/collaborator/miguel-reis-orcinha" }
   ],
-  email: "",   // e.g. "name [at] pg.infn.it". Leave empty to hide.
+  // Email, split in two so spam bots that scan the site's files don't find it.
+  // The page joins the parts with "@" when it loads. Leave both "" to hide.
+  email: ["miguel.reis.orcinha", "cern.ch"],
 
   // The About page (about.html, linked as "About" in the top bar).
   // Each string in `paragraphs` becomes one paragraph.
@@ -43,13 +48,15 @@ window.SITE = {
     tagline: "Astroparticle physicist",
     photo: "images/portrait.jpg",
     paragraphs: [
-      "Every second, particles from far beyond the Solar System hit the top of Earth's atmosphere. They have travelled for millions of years, yet the very last stretch of the trip, through the Sun's heliosphere and Earth's magnetic field, still changes how many of them arrive. Working out how and why is what gets me excited about physics.",
-      "I've been part of the Alpha Magnetic Spectrometer (AMS) Collaboration since 2013. AMS-02 is a particle detector on the International Space Station. What I enjoy most is following the cosmic rays the whole way. First I pick them out of the raw AMS-02 data and turn them into precise flux measurements. Then I model how they travel through the heliosphere. Finally, I look for rhythms and delays in years of high-cadence flux data, using Fourier, wavelet and Hilbert methods. Today I do this as a postdoc at INFN Perugia.",
-      "I love sharing physics just as much. At Instituto Superior Técnico in Lisbon I taught Computational Physics and other courses."
+      "Every second, particles from far beyond the Solar System arrive near Earth after a long journey through the Galaxy. The last stretch of that journey, through the Sun's heliosphere and Earth's magnetic field, changes how many of them reach us, and working out how and why is what gets me excited about physics.",
+      "I have been a member of the Alpha Magnetic Spectrometer (AMS) Collaboration since 2013, working with data from AMS-02, a particle detector on the International Space Station that has recorded more than 260 billion cosmic rays since 2011. During my PhD in Lisbon I worked on the analysis of its proton fluxes, from selecting the protons from all other particles and measuring the detector and selection efficiencies, to working out, for every second of the orbit, which ones Earth's magnetic field lets through, and unfolding the detector effects.",
+      "With Fourier, wavelet and Hilbert methods I study how the cosmic-ray flux responds to solar activity. In 2017 we showed that it lags solar activity by about eight months, and our newest, still preliminary, results suggest that the lag of protons and helium and the lag of antiprotons evolve in opposite directions, which points to a dependence on the particle's charge. Since 2023 I have been in Perugia, where we model how cosmic rays travel through the heliosphere. Our latest model, PgLis, reproduces the flux of every nucleus from hydrogen to nickel over more than 30 years and is available as a Python package.",
+      "I am currently computing the geomagnetic cutoff over the whole sky along any orbit, including Earth's magnetic shadow, and combining it with our models to estimate the radiation dose received by astronauts and instruments, which we compare with measurements from the CRaTER detector orbiting the Moon.",
+      "I believe that sharing knowledge and teaching the next generation of physicists is a key part of doing research. I taught Computational Physics at Instituto Superior Técnico in Lisbon for six semesters, and I now co-supervise PhD and master's students in Perugia and Lisbon."
     ]
   },
 
-  researchIntro: "Three connected lines of work, from measuring the flux to predicting it.",
+  researchIntro: "Four connected lines of work, from measuring the flux to predicting it.",
 
   /* Research topics. Each one becomes a tab.
      - figure: path to an image (e.g. "images/research/modulation.png"); leave "" to show the built-in sketch.
@@ -82,8 +89,19 @@ window.SITE = {
       text: "As a member of the AMS Collaboration I work on the time-resolved proton fluxes measured on the International Space Station, including daily fluxes and solar energetic particle (SEP) events.",
       figure: "",
       caption: "Daily proton flux with two SEP events (sketch).",
-      keywords: ["ams", "alpha magnetic"],   // AMS Collaboration papers are always in this topic
+      keywords: ["ams", "alpha magnetic", "proton", "helium"],   // AMS Collaboration papers are always in this topic
+      alsoFrom: ["variability"],   // every Time variability paper is also tagged AMS fluxes
       include: [],
+      exclude: ["Vaisanen2026"]   // neutron-monitor paper, not AMS data
+    },
+    cutoff: {
+      tab: "Geomagnetic cutoff",
+      title: "The geomagnetic cutoff and Earth's magnetic shadow",
+      text: "Earth's magnetic field shields low Earth orbit: at each position and arrival direction, only particles above a cutoff rigidity get through. I compute this cutoff over the whole sky along any orbit, including Earth's magnetic shadow, the directions whose curved paths run into the planet. Along the orbit of the International Space Station from 1998 to 2026, the magnetic shadow raises the daily median cutoff by 9%. The results feed the exposure time of AMS flux measurements and estimates of the radiation dose in orbit.",
+      figure: "images/research/cutoff.webp",
+      caption: "Traced proton cutoff at 408 km over the sky. Light red marks the magnetic shadow. From Orcinha et al., in preparation.",
+      keywords: ["cutoff", "geomagnetic", "magnetic shadow", "transfer function"],
+      include: ["orcinha2025_ecrsarxiv", "Pelosi2026"],   // ECRS 2024 proceeding and the PgLis paper
       exclude: []
     }
   },

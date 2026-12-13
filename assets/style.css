@@ -15,6 +15,7 @@
   --t-modulation: #d98e5f;
   --t-variability: #e8d3a3;
   --t-ams: #8fb8c9;
+  --t-cutoff: #c6b0e8;
 
   /* Fonts (chosen December 2026): Fraunces for headings, Lato for everything else. */
   --display: "Fraunces", Georgia, serif;
@@ -52,6 +53,9 @@ img { max-width: 100%; }
 .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--sun); }
 h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.3rem, 5.5vw, 3.8rem); line-height: 1.05; margin: 14px 0 18px; letter-spacing: 0; text-wrap: balance; }
 .lead { font-size: 1.15rem; max-width: 40ch; margin: 0 0 24px; }
+h1.headline { font-size: clamp(2rem, 4.6vw, 3.3rem); max-width: 19ch; line-height: 1.1; }
+h1.headline em { font-style: normal; color: var(--sun); }
+.hero-main .lead { color: var(--mute); max-width: 52ch; }
 .lead em { font-style: normal; color: var(--sun2); }
 .cta { display: flex; gap: 10px; flex-wrap: wrap; }
 .btn { display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--line); text-decoration: none; font-size: 14px; background: var(--btn-bg); }
@@ -85,7 +89,8 @@ h2 { font-family: var(--display); font-weight: 400; font-size: 2rem; margin: 0 0
 .panel p { margin: 0 0 14px; max-width: 60ch; }
 .fig { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 18px; color: var(--mute); }
 .fig svg, .fig img { width: 100%; height: auto; display: block; }
-.cap { font-family: var(--mono); font-size: 11px; color: var(--mute); margin-top: 8px; }
+.fig img { border-radius: 6px; }
+.cap { font-family: var(--mono); font-size: 12px; color: var(--mute); margin-top: 8px; }
 .mini { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
 .mini a { color: var(--ion); text-decoration: none; }
 .mini a:hover { text-decoration: underline; }
@@ -101,6 +106,7 @@ h2 { font-family: var(--display); font-weight: 400; font-size: 2rem; margin: 0 0
 .ylist { display: flex; flex-direction: column; }
 .yrow { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 18px; border-top: 1px solid var(--line); padding-block: 16px; }
 .yrow .y { font-family: var(--display); font-size: 1.6rem; color: var(--sun); line-height: 1.2; }
+.yrow > * { min-width: 0; }
 .yrow ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
 .t { font-weight: 600; text-decoration: none; }
 a.t:hover { color: var(--sun2); }
@@ -109,15 +115,15 @@ a.t:hover { color: var(--sun2); }
 .ve { font-size: 14px; color: var(--mute); }
 .ve i { color: var(--fg); }
 .lk { display: inline-flex; gap: 6px; margin-left: 6px; flex-wrap: wrap; }
-.lk a { font-family: var(--mono); font-size: 11px; color: var(--ion); text-decoration: none; border: 1px solid var(--line); padding: 1px 6px; border-radius: 4px; }
+.lk a { font-family: var(--mono); font-size: 12px; color: var(--ion); text-decoration: none; border: 1px solid var(--line); padding: 1px 6px; border-radius: 4px; }
 .lk a:hover { border-color: var(--ion); }
-.tag { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-left: 6px; border: 1px solid; white-space: nowrap; }
+.tag { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border-radius: 4px; margin-left: 6px; border: 1px solid; white-space: nowrap; }
 .press { font-family: var(--mono); font-size: 11px; color: var(--sun); margin-left: 6px; }
 
 /* ---------- Talks ---------- */
 .talkgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .talk { border: 1px solid var(--line); border-radius: 8px; padding: 14px; background: var(--bg2); }
-.talk .d { font-family: var(--mono); font-size: 11px; color: var(--sun); }
+.talk .d { font-family: var(--mono); font-size: 12px; color: var(--sun); }
 .talk .tt { font-weight: 500; margin: 4px 0; }
 .talk .ev { font-size: 13px; color: var(--mute); }
 .more { font: inherit; font-size: 14px; margin-top: 18px; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; cursor: pointer; }
@@ -148,7 +154,7 @@ a.seeall:hover { text-decoration: underline; }
   .panel { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; gap: 24px; }
   .about img { max-width: 180px; }
-  .yrow { grid-template-columns: 1fr; gap: 6px; }
+  .yrow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .hero .inner { gap: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

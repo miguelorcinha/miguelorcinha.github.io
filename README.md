@@ -12,17 +12,19 @@ Personal academic website of Miguel Reis Orcinha. It is plain HTML, CSS and Java
 | Pages | `index.html` (home), `about.html`, `publications.html`, `talks.html`. The header bar and footer are shared and drawn by `assets/site.js`. |
 | The code that reads the .bib files and draws the page | `assets/site.js` (you shouldn't need to touch it) |
 | Images and PDFs | `images/`, `files/` |
-| Logo (mark and name lockups, dark "midnight" and light "paper" versions) and favicons | `images/logo/`, `favicon.*`, `icon-*.png` at the top level |
+| Logo (Heliopause version, matching the site colours; older midnight and paper versions kept) and favicons | `images/logo/`, `favicon.*`, `icon-*.png` at the top level |
 
 ## Common updates
 
 - **A new paper or talk:** add it to the CV .bib file as usual, then copy the updated file over the one in `bib/`. It appears on the site automatically, sorted by date.
+- **How topic tags work:** they are not stored in the .bib files. The site tags a paper with a research topic when its title contains one of that topic's `keywords` in `content/config.js`. AMS Collaboration papers are always tagged "AMS fluxes", and `alsoFrom: ["variability"]` makes every Time variability paper an AMS fluxes paper too. A paper can have several tags.
+- **A new research topic:** copy one of the blocks under `topics:` in `content/config.js`, give it a new name, and add a colour for it as `--t-<name>` at the top of `assets/style.css`.
 - **A paper is in the wrong research topic:** add its bib key to that topic's `include` or `exclude` list in `content/config.js`.
 - **Use your own plot for a research topic:** put the image in `images/research/` and set `figure: "images/research/name.png"` for that topic in `content/config.js`.
 - **Link to a filtered list:** `publications.html#modulation`, `#variability` or `#ams` opens the publications page filtered to that topic.
 - **A new CV PDF:** put it in `files/` and update `cv:` in `content/config.js`.
 
-Rules the site applies: proceedings are shown only when your name is in the author list, AMS Collaboration papers are hidden until the visitor turns them on, and the Talks page lists only talks where you are the first author, leaving out collaboration meetings.
+Rules the site applies: proceedings are shown only when your name is in the author list, AMS Collaboration papers are hidden until the visitor turns them on, and the Talks page lists only talks where you are the first author, collaboration meetings included (they have their own filter).
 
 ## Visitor statistics
 

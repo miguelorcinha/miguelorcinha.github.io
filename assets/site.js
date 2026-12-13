@@ -104,7 +104,7 @@
     topicKeys.forEach((k) => {
       const cfg = SITE.topics[k];
       if ((cfg.exclude || []).includes(p.key)) return;
-      if ((cfg.include || []).includes(p.key) || kwRegex[k].some((r) => r.test(p.title)) || (k === "ams" && p.collab)) t.push(k);
+      if ((cfg.include || []).includes(p.key) || kwRegex[k].some((r) => r.test(p.title)) || (k === "ams" && p.collab) || (cfg.alsoFrom || []).some((o) => t.includes(o))) t.push(k);
     });
     return t;
   }
@@ -143,7 +143,6 @@
   function toTalk(e) {
     const au = authors(e.author);
     if (au.length && !ME.test(au[0])) return null;   // only talks I presented
-    if (e.type_field === "collaboration") return null; // collaboration meetings are left out
     return {
       date: e.date || "", title: tex(e.title), type: e.type_field || "",
       event: tex(e.eventtitle || e.institution || e.organization || ""), place: tex(e.location || e.venue || ""),
@@ -177,7 +176,7 @@
   function renderChrome() {
     const nav = [["about", "About", "about.html"], ["research", "Research", "index.html#research"], ["publications", "Publications", "publications.html"], ["talks", "Talks", "talks.html"], ["cv", "CV", SITE.cv || "#"]];
     const bar = $("site-bar");
-    if (bar) bar.innerHTML = `<a class="brand" href="index.html"><img src="images/logo/mark_midnight_tight.svg" alt="" width="52" height="42"><span class="brand-text"><span class="brand-name">${esc(SITE.name)}</span><span class="brand-label">${esc(SITE.brandLabel || "")}</span></span></a>
+    if (bar) bar.innerHTML = `<a class="brand" href="index.html"><img src="images/logo/mark_heliopause_tight.svg" alt="" width="52" height="42"><span class="brand-text"><span class="brand-name">${esc(SITE.name)}</span><span class="brand-label">${esc(SITE.brandLabel || "")}</span></span></a>
       <nav aria-label="Pages">${nav.map(([k, l, h]) => `<a href="${esc(h)}"${k === PAGE ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
     const foot = $("site-footer");
     if (foot) foot.innerHTML = `<div class="inner foot"><div id="links" class="links"></div><div class="muted">Perugia, Italy · <span id="updated"></span></div></div>`;
@@ -186,14 +185,17 @@
   function fill() {
     document.querySelectorAll("[data-site]").forEach((el) => { el.textContent = SITE[el.dataset.site] || ""; });
     document.querySelectorAll("[data-site-href]").forEach((el) => { el.href = SITE[el.dataset.siteHref] || "#"; });
-    if ($("lead")) $("lead").innerHTML = esc(SITE.lead).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    const stars = (t) => esc(t || "").replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    if ($("headline")) $("headline").innerHTML = stars(SITE.headline || SITE.name);
+    if ($("lead")) $("lead").innerHTML = stars(SITE.lead);
     const about = SITE.about || {};
     document.querySelectorAll("[data-site-about]").forEach((el) => { el.textContent = about[el.dataset.siteAbout] || ""; });
     if ($("about-text")) $("about-text").innerHTML = (about.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("");
     if ($("about-photo")) { if (about.photo) $("about-photo").src = about.photo; else $("about-photo").hidden = true; }
     if ($("affiliations")) $("affiliations").innerHTML = SITE.affiliations.map((a) => `<span>${esc(a)}</span>`).join("");
     const links = SITE.links.filter((l) => l.url).map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`);
-    if (SITE.email) links.unshift(`<span>${esc(SITE.email)}</span>`);
+    const mail = Array.isArray(SITE.email) ? SITE.email.filter(Boolean).join("\u0040") : SITE.email;
+    if (mail && mail.includes("@")) links.unshift(`<a href="mailto:${esc(mail)}">${esc(mail)}</a>`);
     $("links").innerHTML = links.join("");
     const d = new Date(document.lastModified);
     $("updated").textContent = isNaN(d) ? "" : "Updated " + d.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
@@ -208,7 +210,7 @@
     const fig = t.figure ? `<img src="${esc(t.figure)}" alt="${esc(t.caption || t.title)}">` : sketch(state.tab);
     $("panel").innerHTML = `<div class="panel" role="tabpanel" aria-labelledby="tab-${state.tab}">
       <div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>
-        <ul class="mini">${list.map((p) => `<li><a href="${esc(mainLink(p))}">${esc(p.title)}</a><br><span>${p.collab ? "AMS Collaboration" : esc(p.authors[0]) + (p.authors.length > 1 ? " et al." : "")}, ${p.year}</span></li>`).join("")}</ul>
+        <ul class="mini">${list.map((p) => `<li>${mainLink(p) ? `<a href="${esc(mainLink(p))}">${esc(p.title)}</a>` : esc(p.title)}<br><span>${p.collab ? "AMS Collaboration" : esc(p.authors[0]) + (p.authors.length > 1 ? " et al." : "")}, ${p.year}</span></li>`).join("")}</ul>
         ${all.length > list.length ? `<a class="seeall" href="publications.html#${state.tab}">See all ${all.length} in Publications →</a>` : ""}
       </div>
       <figure style="margin:0"><div class="fig">${fig}</div><figcaption class="cap">${esc(t.caption || "")}</figcaption></figure></div>`;
@@ -220,9 +222,9 @@
   }
 
   function pubItem(p) {
-    const tg = p.topics.filter((t) => !(t === "ams" && p.collab))[0];
+    const tags = p.topics.filter((t) => !(t === "ams" && p.collab));
     const title = mainLink(p) ? `<a class="t" href="${esc(mainLink(p))}">${esc(p.title)}</a>` : `<span class="t">${esc(p.title)}</span>`;
-    return `<li>${title}${tg ? `<span class="tag" style="color:var(--t-${tg});border-color:var(--t-${tg})">${esc(SITE.topics[tg].tab)}</span>` : ""}${p.inpress ? '<span class="press">in press</span>' : ""}<br>
+    return `<li>${title}${tags.map((tg) => ` <span class="tag" style="color:var(--t-${tg});border-color:var(--t-${tg})">${esc(SITE.topics[tg].tab)}</span>`).join("")}${p.inpress ? '<span class="press">in press</span>' : ""}<br>
       <span class="au">${authorLine(p)}</span><br><span class="ve">${p.venue}</span>${linkButtons(p)}</li>`;
   }
 
@@ -244,7 +246,7 @@
     $("publist").innerHTML = Object.keys(by).sort().reverse().map((y) => `<div class="yrow"><div class="y">${y}</div><ul>${by[y].map(pubItem).join("")}</ul></div>`).join("");
   }
 
-  const TALK_TYPES = { contributed: "Contributed talks", invited: "Invited seminars", poster: "Posters" };
+  const TALK_TYPES = { contributed: "Contributed talks", invited: "Invited seminars", poster: "Posters", collaboration: "Collaboration meetings" };
   const TALK_ONE = { contributed: "Contributed talk", invited: "Invited seminar", poster: "Poster", collaboration: "Collaboration meeting" };
   function renderTalks() {
     const types = [["all", "All"]].concat(Object.keys(TALK_TYPES).filter((k) => TALKS.some((t) => t.type === k)).map((k) => [k, TALK_TYPES[k]]));
