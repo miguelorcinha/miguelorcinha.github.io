@@ -67,8 +67,8 @@ window.SITE = {
       tab: "Solar modulation",
       title: "Modelling the solar modulation of cosmic rays",
       text: "How does the heliosphere reshape the spectrum of galactic cosmic rays? I develop numerical solutions of the Parker transport equation and data-driven models such as PgLis, constrained by AMS-02 proton, helium and antiparticle fluxes, and use them for long-term flux and dose-rate forecasts.",
-      figure: "",
-      caption: "Proton spectra at solar minimum and maximum (sketch).",
+      figure: "images/research/fig8.webp",
+      caption: "PgLis compared with proton and helium fluxes from AMS-02, PAMELA, BESS and SOHO, 1995–2024. From Pelosi et al., Phys. Rev. D 114, 063005 (2026).",
       keywords: ["model", "transport", "diffusion", "forecast", "pglis", "modulation index", "simulation", "heliospheric modulation"],
       include: [],
       exclude: []
@@ -77,8 +77,8 @@ window.SITE = {
       tab: "Time variability",
       title: "Time variability of the galactic cosmic-ray flux",
       text: "The cosmic-ray flux responds to solar activity with a delay of several months. I measure that time lag, its dependence on rigidity and solar cycle, and the periodicities in daily fluxes, using cross-correlation and spectral analysis.",
-      figure: "",
-      caption: "Solar activity and the delayed response of the cosmic-ray flux (sketch).",
+      figure: "images/research/wavelet_p_daily_inverted.webp",
+      caption: "Wavelet power of the AMS-02 daily proton flux in three rigidity bins, 2016–2017, with the 27-, 13.5- and 9-day periods marked.",
       keywords: ["time lag", "time-lag", "variab", "periodic", "temporal", "daily", "time structure", "solar cycle", "cross-correlation", "hourly"],
       include: [],
       exclude: []
@@ -87,8 +87,8 @@ window.SITE = {
       tab: "AMS fluxes",
       title: "AMS-02 flux measurements",
       text: "As a member of the AMS Collaboration I work on the time-resolved proton fluxes measured on the International Space Station, including daily fluxes and solar energetic particle (SEP) events.",
-      figure: "",
-      caption: "Daily proton flux with two SEP events (sketch).",
+      figure: "images/research/comparison_e_p.webp",
+      caption: "AMS-02 daily positron and proton fluxes at 1.00–1.71 GV, 2011–2021, and how closely they track each other.",
       keywords: ["ams", "alpha magnetic", "proton", "helium"],   // AMS Collaboration papers are always in this topic
       alsoFrom: ["variability"],   // every Time variability paper is also tagged AMS fluxes
       include: [],
@@ -98,7 +98,7 @@ window.SITE = {
       tab: "Geomagnetic cutoff",
       title: "The geomagnetic cutoff and Earth's magnetic shadow",
       text: "Earth's magnetic field shields low Earth orbit: at each position and arrival direction, only particles above a cutoff rigidity get through. I compute this cutoff over the whole sky along any orbit, including Earth's magnetic shadow, the directions whose curved paths run into the planet. Along the orbit of the International Space Station from 1998 to 2026, the magnetic shadow raises the daily median cutoff by 9%. The results feed the exposure time of AMS flux measurements and estimates of the radiation dose in orbit.",
-      figure: "images/research/cutoff.webp",
+      figure: "images/research/traced_cutoff.webp",
       caption: "Traced proton cutoff at 408 km over the sky. Light red marks the magnetic shadow. From Orcinha et al., in preparation.",
       keywords: ["cutoff", "geomagnetic", "magnetic shadow", "transfer function"],
       include: ["orcinha2025_ecrsarxiv", "Pelosi2026"],   // ECRS 2024 proceeding and the PgLis paper

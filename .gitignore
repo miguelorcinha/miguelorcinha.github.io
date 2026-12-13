@@ -1,1 +1,6 @@
 .DS_Store
+
+# Source files for the research figures (only the .webp versions are used by the site)
+images/research/*.svg
+images/research/*.pdf
+images/research/*.png
