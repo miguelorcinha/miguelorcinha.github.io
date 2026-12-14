@@ -343,9 +343,11 @@
         for (let s = 0; s <= 1; s += 0.01) { const r = s * R * 1.3, th = k * Math.PI / 4 + rot + r / 260; const x = cx - Math.cos(th) * r, y = cy + Math.sin(th) * r; s ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
         ctx.strokeStyle = `rgba(${C.lines},.13)`; ctx.stroke();
       }
+      const SUN = 6;   // radius of the Sun dot; particles run into it and only disappear once their whole trail is inside
       parts.forEach((p) => {
-        if (!reduce) { p.r -= p.v; if (p.r < 20) p.r = R; }
-        const x = cx - Math.cos(p.a) * p.r, y = cy + Math.sin(p.a) * p.r, x2 = cx - Math.cos(p.a) * (p.r + p.l), y2 = cy + Math.sin(p.a) * (p.r + p.l);
+        if (!reduce) { p.r -= p.v; if (p.r + p.l <= SUN) p.r = R; }
+        const head = Math.max(p.r, SUN), tail = p.r + p.l;
+        const x = cx - Math.cos(p.a) * head, y = cy + Math.sin(p.a) * head, x2 = cx - Math.cos(p.a) * tail, y2 = cy + Math.sin(p.a) * tail;
         const lg = ctx.createLinearGradient(x, y, x2, y2); lg.addColorStop(0, `rgba(${C.ray},.7)`); lg.addColorStop(1, `rgba(${C.ray},0)`);
         ctx.strokeStyle = lg; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke();
       });
