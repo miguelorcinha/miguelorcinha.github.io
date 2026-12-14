@@ -5,6 +5,10 @@
   const SITE = window.SITE;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // Text from config.js: *word* becomes italic and [text](https://...) becomes a link that opens in a new tab.
+  const rich = (t) => esc(t || "")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 
   const BIB_FILES = {
     pubs: ["bib/bib.articles.bib", "bib/bib.proceedings.bib", "bib/bib.theses.bib", "bib/bib.software.bib"],
@@ -185,12 +189,11 @@
   function fill() {
     document.querySelectorAll("[data-site]").forEach((el) => { el.textContent = SITE[el.dataset.site] || ""; });
     document.querySelectorAll("[data-site-href]").forEach((el) => { el.href = SITE[el.dataset.siteHref] || "#"; });
-    const stars = (t) => esc(t || "").replace(/\*([^*]+)\*/g, "<em>$1</em>");
-    if ($("headline")) $("headline").innerHTML = stars(SITE.headline || SITE.name);
-    if ($("lead")) $("lead").innerHTML = stars(SITE.lead);
+    if ($("headline")) $("headline").innerHTML = rich(SITE.headline || SITE.name);
+    if ($("lead")) $("lead").innerHTML = rich(SITE.lead);
     const about = SITE.about || {};
     document.querySelectorAll("[data-site-about]").forEach((el) => { el.textContent = about[el.dataset.siteAbout] || ""; });
-    if ($("about-text")) $("about-text").innerHTML = (about.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("");
+    if ($("about-text")) $("about-text").innerHTML = (about.paragraphs || []).map((p) => `<p>${rich(p)}</p>`).join("");
     if ($("about-photo")) { if (about.photo) $("about-photo").src = about.photo; else $("about-photo").hidden = true; }
     if ($("affiliations")) $("affiliations").innerHTML = SITE.affiliations.map((a) => `<span>${esc(a)}</span>`).join("");
     const links = SITE.links.filter((l) => l.url).map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`);
@@ -207,9 +210,9 @@
     const t = SITE.topics[state.tab];
     const all = PUBS.filter((p) => p.topics.includes(state.tab));
     const list = all.filter((p) => !p.collab).concat(all.filter((p) => p.collab)).slice(0, SITE.papersPerTopic || 4);
-    const fig = t.figure ? `<img src="${esc(t.figure)}" alt="${esc(t.caption || t.title)}">` : sketch(state.tab);
+    const fig = t.figure ? `<a class="zoom" href="${esc(t.figure)}" title="Click to enlarge"><img src="${esc(t.figure)}" alt="${esc(t.caption || t.title)}"></a>` : sketch(state.tab);
     $("panel").innerHTML = `<div class="panel" role="tabpanel" aria-labelledby="tab-${state.tab}">
-      <div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>
+      <div><h3>${esc(t.title)}</h3><p>${rich(t.text)}</p>
         <ul class="mini">${list.map((p) => `<li>${mainLink(p) ? `<a href="${esc(mainLink(p))}">${esc(p.title)}</a>` : esc(p.title)}<br><span>${p.collab ? "AMS Collaboration" : esc(p.authors[0]) + (p.authors.length > 1 ? " et al." : "")}, ${p.year}</span></li>`).join("")}</ul>
         ${all.length > list.length ? `<a class="seeall" href="publications.html#${state.tab}">See all ${all.length} in Publications →</a>` : ""}
       </div>
@@ -390,8 +393,26 @@
     document.body.appendChild(s);
   }
 
+  // Click a research figure to see it enlarged; click anywhere or press Esc to close.
+  function lightbox() {
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a.zoom");
+      if (!a || !window.HTMLDialogElement) return;
+      e.preventDefault();
+      const img = a.querySelector("img");
+      const d = document.createElement("dialog");
+      d.className = "lightbox";
+      d.innerHTML = `<img src="${esc(a.getAttribute("href"))}" alt="${esc(img ? img.alt : "")}"><p class="cap">Click anywhere or press Esc to close</p>`;
+      d.addEventListener("click", () => d.close());
+      d.addEventListener("close", () => d.remove());
+      document.body.appendChild(d);
+      d.showModal();
+    });
+  }
+
   renderChrome();
   fill();
+  lightbox();
   analytics();
   fitLabel();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLabel);

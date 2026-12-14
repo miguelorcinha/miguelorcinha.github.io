@@ -21,6 +21,7 @@ Personal academic website of Miguel Reis Orcinha. It is plain HTML, CSS and Java
 - **A new research topic:** copy one of the blocks under `topics:` in `content/config.js`, give it a new name, and add a colour for it as `--t-<name>` at the top of `assets/style.css`.
 - **A paper is in the wrong research topic:** add its bib key to that topic's `include` or `exclude` list in `content/config.js`.
 - **Use your own plot for a research topic:** put the image in `images/research/` and set `figure: "images/research/name.png"` for that topic in `content/config.js`.
+- **Italics and links in the text:** in the headline, lead, About paragraphs and research text of `content/config.js`, `*word*` shows in italics and `[PgLis](https://pypi.org/project/pglis/)` becomes a link that opens in a new tab. Research figures open enlarged when clicked.
 - **Link to a filtered list:** `publications.html#modulation`, `#variability` or `#ams` opens the publications page filtered to that topic.
 - **A new CV PDF:** put it in `files/` and update `cv:` in `content/config.js`.
 
