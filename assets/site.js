@@ -206,7 +206,7 @@
       for (let i = 0; i <= STEPS; i++) { out.push(at(R * i / STEPS, a0)); back.unshift(at(R * i / STEPS, a1)); }
       d += "M" + out.concat(back).join("L") + "Z";
     }
-    $("sun").innerHTML = `<svg viewBox="0 0 1440 ${H}" preserveAspectRatio="xMaxYMid slice"><g class="pos" transform="translate(${x} ${y})"><g class="arms"><path d="${d}"/></g><circle r="${r0}"/></g></svg>`;
+    $("sun").innerHTML = `<svg viewBox="0 0 1440 ${H}" preserveAspectRatio="xMaxYMid slice"><g class="pos" transform="translate(${x} ${y})" style="--x:${x};--y:${y}"><g class="arms"><path d="${d}"/></g><circle r="${r0}"/></g></svg>`;
     // Stop turning when the header is scrolled out of view.
     if (window.IntersectionObserver) new IntersectionObserver(([e]) => e.target.classList.toggle("paused", !e.isIntersecting)).observe($("sun"));
   }
