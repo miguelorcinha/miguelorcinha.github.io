@@ -65,7 +65,7 @@ window.SITE = {
     modulation: {
       tab: "Solar modulation",
       title: "Modelling the solar modulation of cosmic rays",
-      text: "How does the heliosphere reshape the spectrum of galactic cosmic rays? I develop numerical solutions of the Parker transport equation and data-driven models such as [PgLis](https://pypi.org/project/pglis/), constrained by AMS-02 proton, helium and antiparticle fluxes, and use them for long-term flux and dose-rate forecasts.",
+      text: "How does the heliosphere reshape the spectrum of galactic cosmic rays? As they travel towards Earth, cosmic rays are pushed outwards by the solar wind, diffuse and drift in its magnetic field, and lose energy as the wind expands. This lowers their flux, mostly at low energies, by an amount that changes with solar activity.\nTo describe these processes, I develop numerical solutions of the Parker transport equation and data-driven models such as [PgLis](https://pypi.org/project/pglis/), constrained by AMS-02 proton, helium and antiparticle fluxes, and use them for long-term flux and dose-rate forecasts.",
       figure: "images/research/fig8_light.webp",
       caption: "PgLis compared with proton and helium fluxes from AMS-02, PAMELA, BESS and SOHO, 1995–2024. From Pelosi et al., Phys. Rev. D 114, 063005 (2026).",
       keywords: ["model", "transport", "diffusion", "forecast", "pglis", "modulation index", "simulation", "heliospheric modulation"],
