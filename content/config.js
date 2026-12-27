@@ -9,7 +9,7 @@ window.SITE = {
   role: "Astroparticle physicist",   // shown above your affiliations on the home page
 
   // The big headline on the home page. \n starts a new line.
-  headline: "I study how the Sun\nshapes the cosmic rays\nthat reach Earth.",
+  headline: "Researching how the Sun\nshapes the cosmic rays\nthat reach Earth.",
 
   // The sentence under the headline.
   lead: "Using more than a decade of AMS-02 data from the International Space Station, I measure, model and forecast how the cosmic-ray flux changes with solar activity.",
