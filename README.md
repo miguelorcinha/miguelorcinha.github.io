@@ -8,7 +8,7 @@ Personal academic website of Miguel Reis Orcinha. It is plain HTML, CSS and Java
 |---|---|
 | All the text (About page, affiliations, links, research topics) | `content/config.js` |
 | Publications and talks | `bib/*.bib`, copied from the CV. Only entries with the `ORCINHA` keyword are shown. |
-| Colours and fonts | the top of `assets/style.css` |
+| Colours, fonts and text sizes | the top of `assets/style.css` |
 | Pages | `index.html` (home), `about.html`, `publications.html`, `talks.html`. The header bar and footer are shared and drawn by `assets/site.js`. |
 | The code that reads the .bib files and draws the page | `assets/site.js` (you shouldn't need to touch it) |
 | Images and PDFs | `images/`, `files/` |

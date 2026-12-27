@@ -7,10 +7,10 @@
   --paper: #ffffff;
   --font: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --thick: 6px;          /* heavy rules */
-  /* Sizes, as a fraction of the full poster size. */
-  --display: 1;          /* headlines, years, research topics, footer email */
-  --text: 1;             /* everything you read */
-  --hero: 1;             /* height of the red headers */
+  /* Sizes, as a fraction of the full poster size. Phones have their own values further down. */
+  --display: .6;         /* headlines, years, research topics, footer email */
+  --text: .92;           /* everything you read */
+  --hero: .72;           /* height of the red headers */
   --pad: max(32px, (100vw - 1720px) / 2);
 }
 
@@ -113,7 +113,7 @@ footer .grid { row-gap: 20px; font-weight: 800; }
 
 /* Phones */
 @media (max-width: 760px) {
-  :root { --pad: 16px; }
+  :root { --pad: 16px; --display: .78; --text: .94; --hero: .76; }
   .grid { column-gap: 12px; }
   .grid > *, #panel > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
   .hero { height: calc(780px * var(--hero)); }
