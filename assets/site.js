@@ -182,7 +182,7 @@
   function renderChrome() {
     const nav = [["publications", "Publications", "publications.html"], ["talks", "Talks", "talks.html"], ["about", "About", "about.html"]];
     if (SITE.cv) nav.push(["cv", "CV", SITE.cv]);
-    const brand = `<a class="brand" href="index.html">${esc(SITE.name)}</a>`;
+    const brand = `<a class="brand" href="index.html"><img src="images/logo/mark_blocks_tight.svg" alt=""><span>${esc(SITE.name)}</span></a>`;
     const menu = `<nav aria-label="Pages">${nav.map(([k, l, h]) => `<a href="${esc(h)}"${k === PAGE ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
     $("site-bar").innerHTML = PAGE === "home" ? brand + menu : `<div class="block dark brand-block">${brand}</div><div class="block g1 nav-block">${menu}</div>`;
     const mail = (Array.isArray(SITE.email) ? SITE.email : [SITE.email]).filter(Boolean).join("\u0040");

@@ -48,6 +48,8 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
 /* Header bar */
 .block nav a, .brand { text-decoration: none; font-weight: 700; }
 .block nav a:hover, .brand:hover { text-decoration: underline 3px var(--hi); }
+.brand { display: flex; align-items: center; gap: .4em; }
+.brand img { flex: none; height: 1.5em; width: auto; }
 .bar .brand-block { grid-column: 1 / 5; }
 .bar .nav-block { grid-column: 5 / 13; }
 .bar nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
@@ -55,7 +57,8 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
 
 /* Home: opening blocks */
 .home-id { grid-column: 1 / 4; }
-.home-id .brand { font-size: calc(30px * var(--display)); line-height: 1; letter-spacing: -.03em; }
+.home-id .brand { font-size: calc(clamp(18px, 2.5vw, 30px) * var(--display)); line-height: 1; letter-spacing: -.03em; }
+.home-id .brand img { height: 1.95em; }
 .home-id nav { display: grid; justify-items: start; gap: 4px; font-size: 20px; }
 .say { grid-column: 4 / 13; min-height: clamp(400px, 35vw, 600px); }
 .say h1 { font-size: calc(clamp(40px, 6.4vw, 112px) * var(--display)); line-height: .92; }
@@ -136,6 +139,7 @@ footer .links { grid-column: 9 / 13; columns: 2; column-gap: 24px; }
 
 /* Phones */
 @media (max-width: 760px) {
+  .home-id .brand { font-size: calc(clamp(24px, 7.6vw, 30px) * var(--display)); }
   :root { --side: 16px; }
   .blocks > *, .grid > * { grid-column: 1 / -1 !important; }
   .block nav, .home-id nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 18px; }
