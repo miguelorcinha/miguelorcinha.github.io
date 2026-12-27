@@ -215,7 +215,7 @@
       const colour = TOPIC_COLOURS[i % TOPIC_COLOURS.length], fig = (colour === "dark" && t.figureOnDark) || t.figure;
       return `<article class="block topic ${colour}"><h3>${esc(t.tab)}</h3><div>
         ${fig ? `<figure><a class="zoom" href="${esc(fig)}" title="Click to enlarge" data-caption="${esc(t.caption || "")}"><img src="${esc(fig)}" alt="${esc(t.caption || t.title)}"></a></figure>` : ""}
-        <div>${(t.text || "").split("\n").map((x) => `<p>${rich(x)}</p>`).join("")}${n ? `<p><a class="strong" href="publications.html#${k}">${n} ${n === 1 ? "publication" : "publications"}</a></p>` : ""}</div></div></article>`;
+        <div>${(t.text || "").split("\n").map((x) => `<p>${rich(x)}</p>`).join("")}${n ? `<p><a class="strong" href="publications.html#${k}">Publications</a></p>` : ""}</div></div></article>`;
     }).join("");
   }
   const myPapers = () => PUBS.filter((p) => !p.collab && p.kind !== "software");
