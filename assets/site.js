@@ -15,6 +15,7 @@
     talks: ["bib/bib.talks.bib", "bib/bib.seminars.bib"]
   };
   const ME = /Orcinha/;           // how my name appears in author lists
+  const MY_NAME = "M. Orcinha";   // how the site writes it, whatever the .bib entry says
   const KEYWORD = "ORCINHA";      // only entries with this keyword are shown
 
   /* ------------------------------------------------------------------ */
@@ -165,7 +166,7 @@
     if (p.collab) return "<b>AMS Collaboration</b>";
     let a = p.authors.filter((x) => x !== "et al."), cut = p.authors.includes("et al.");
     if (a.length > max) { const i = a.findIndex((x) => ME.test(x)); a = a.slice(0, Math.max(max - 1, i + 1)); cut = true; }
-    return a.map((x) => (ME.test(x) ? "<b>" + esc(x) + "</b>" : esc(x))).join(", ") + (cut ? ", et al." : "");
+    return a.map((x) => (ME.test(x) ? "<b>" + MY_NAME + "</b>" : esc(x))).join(", ") + (cut ? ", et al." : "");
   }
   const mainLink = (p) => (p.doi ? "https://doi.org/" + p.doi : p.arxiv ? "https://arxiv.org/abs/" + p.arxiv : p.url || "");
   function linkButtons(p) {
