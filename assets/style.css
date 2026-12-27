@@ -49,7 +49,8 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
 .block nav a, .brand { text-decoration: none; font-weight: 700; }
 .block nav a:hover, .brand:hover { text-decoration: underline 3px var(--hi); }
 .brand { display: flex; align-items: center; gap: .4em; }
-.brand img { flex: none; height: 1.5em; width: auto; }
+/* Raised a little: the dot sticks out at the top, so the coil itself is what lines up with the name. */
+.brand img { flex: none; height: 1.5em; width: auto; transform: translateY(-.165em); }
 .bar .brand-block { grid-column: 1 / 5; }
 .bar .nav-block { grid-column: 5 / 13; }
 .bar nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
