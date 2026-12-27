@@ -17,25 +17,21 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#e3000f">
+  <meta name="theme-color" content="#262827">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800;900&display=swap">
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="publications">
 
-  <header class="hero band">
-    <div class="sun" id="sun" aria-hidden="true"></div>
-    <div class="grid bar" id="site-bar"></div>
-    <h1>Publications</h1>
-  </header>
+  <header class="blocks bar" id="site-bar"></header>
 
   <main>
+    <div class="grid title"><h1>Publications</h1></div>
     <div class="grid filters">
       <p class="side strong" id="count" aria-live="polite">Loading publications…</p>
       <div class="wide">
+        <div class="bars" id="bars"></div>
         <div class="chips" id="f-topic" role="group" aria-label="Filter by topic"></div>
         <div class="chips" id="f-who" role="group" aria-label="Filter by author"></div>
         <div class="chips" id="f-kind" role="group" aria-label="Filter by type"></div>
@@ -45,7 +41,7 @@
   </main>
 
   <!-- Header bar and footer are filled in by assets/site.js, so they are edited in one place. -->
-  <footer id="site-footer"></footer>
+  <footer class="grid" id="site-footer"></footer>
 
   <noscript><p>This site needs JavaScript to list publications and talks. My CV is at <a href="files/cv_morcinha_20261112.pdf">files/cv_morcinha_20261112.pdf</a>.</p></noscript>
 

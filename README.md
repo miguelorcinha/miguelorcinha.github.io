@@ -8,12 +8,12 @@ Personal academic website of Miguel Reis Orcinha. It is plain HTML, CSS and Java
 |---|---|
 | All the text (About page, affiliations, links, research topics) | `content/config.js` |
 | Publications and talks | `bib/*.bib`, copied from the CV. Only entries with the `ORCINHA` keyword are shown. |
-| Colours, fonts and text sizes | the top of `assets/style.css` |
+| Colours, font and headline size | the top of `assets/style.css`. The font, Hanken Grotesk, is in `assets/fonts/`. |
 | Pages | `index.html` (home), `about.html`, `publications.html`, `talks.html`. The header bar and footer are shared and drawn by `assets/site.js`. |
 | The code that reads the .bib files and draws the page | `assets/site.js` (you shouldn't need to touch it) |
 | Images and PDFs | `images/`, `files/` |
 | Link preview picture (LinkedIn, chat apps) | `images/preview.png` |
-| Logo versions and favicons (the coil mark, white on the poster red) | `images/logo/`, `favicon.*`, `icon-*.png` at the top level |
+| Logo versions and favicons (the coil mark, black on the highlight yellow) | `images/logo/`, `favicon.*`, `icon-*.png` at the top level |
 
 ## Common updates
 
@@ -22,9 +22,11 @@ Personal academic website of Miguel Reis Orcinha. It is plain HTML, CSS and Java
 - **A new research topic:** copy one of the blocks under `topics:` in `content/config.js` and give it a new name.
 - **A paper is in the wrong research topic:** add its bib key to that topic's `include` or `exclude` list in `content/config.js`.
 - **Use your own plot for a research topic:** put the image in `images/research/` and set `figure: "images/research/name.png"` for that topic in `content/config.js`.
-- **Headline lines:** `\n` in `headline:` starts a new line, so you choose where the big poster text breaks.
+- **Headline lines:** `\n` in `headline:` starts a new line, so you choose where the big text breaks. Phones ignore these breaks and wrap the text themselves.
 - **Italics and links in the text:** in the headline, lead, About paragraphs and research text of `content/config.js`, `*word*` shows in italics and `[PgLis](https://pypi.org/project/pglis/)` becomes a link that opens in a new tab. Research figures open enlarged when clicked.
 - **Link to a filtered list:** `publications.html#modulation`, `#variability`, `#ams` or `#cutoff` opens the publications page filtered to that topic.
+- **The yellow block on the home page:** it always shows your newest paper, so it updates with the .bib files.
+- **The bars on Publications and Talks:** they count the entries listed per year, and clicking one jumps to that year.
 - **A new CV PDF:** put it in `files/` and update `cv:` in `content/config.js`.
 
 Rules the site applies: proceedings are shown only when your name is in the author list, AMS Collaboration papers are hidden until the visitor turns them on, and the Talks page lists only talks where you are the first author, collaboration meetings included (they have their own filter).

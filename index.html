@@ -17,50 +17,42 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#e3000f">
+  <meta name="theme-color" content="#262827">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800;900&display=swap">
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="home">
 
-  <header class="hero">
-    <div class="sun" id="sun" aria-hidden="true"></div>
-    <div class="grid bar" id="site-bar"></div>
-    <h1 id="headline"></h1>
-  </header>
-
   <main>
-    <section class="grid intro">
-      <p class="side strong" id="affiliations"></p>
-      <p class="wide lead" id="lead"></p>
-    </section>
-
-    <section id="research">
-      <h2 class="big">Research</h2>
-      <div class="grid research">
-        <div id="tabs" role="tablist" aria-label="Research topics" aria-orientation="vertical"></div>
-        <div id="panel" role="tabpanel"></div>
+    <header class="blocks">
+      <div class="block dark home-id" id="site-bar"></div>
+      <div class="block g2 say">
+        <h1 id="headline"></h1>
+        <p id="lead"></p>
       </div>
-    </section>
-
-    <section id="latest">
-      <h2 class="big">Recent papers</h2>
-      <div class="list" id="recent"></div>
-      <div class="grid">
-        <nav class="wide more" aria-label="More">
-          <a href="publications.html">All publications</a>
-          <a href="talks.html">Talks and posters</a>
-          <a href="about.html">About me</a>
-        </nav>
+      <div class="face"><img id="face" src="images/portrait.jpg" alt="Portrait of Miguel Reis Orcinha"></div>
+      <div class="block g1 who">
+        <p class="strong" id="role"></p>
+        <p id="affiliations"></p>
       </div>
+      <a class="block" id="latest" href="publications.html"></a>
+    </header>
+
+    <section class="blocks" id="research" aria-label="Research"></section>
+
+    <section aria-labelledby="recent-title">
+      <div class="grid title"><h2 id="recent-title">Recent papers</h2></div>
+      <div id="recent"></div>
+      <nav class="grid more" aria-label="More">
+        <a href="publications.html">All publications</a>
+        <a href="talks.html">All talks</a>
+      </nav>
     </section>
   </main>
 
   <!-- Header bar and footer are filled in by assets/site.js, so they are edited in one place. -->
-  <footer id="site-footer"></footer>
+  <footer class="grid" id="site-footer"></footer>
 
   <noscript><p>This site needs JavaScript to list publications and talks. My CV is at <a href="files/cv_morcinha_20261112.pdf">files/cv_morcinha_20261112.pdf</a>.</p></noscript>
 

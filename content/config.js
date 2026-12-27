@@ -6,10 +6,10 @@
 
 window.SITE = {
   name: "Miguel Reis Orcinha",
-  brandLabel: "Astroparticle physics",   // small line under your name in the header
+  role: "Astroparticle physicist",   // shown above your affiliations on the home page
 
   // The big headline on the home page. \n starts a new line.
-  headline: "I study how\nthe Sun shapes\nthe cosmic rays\nthat reach Earth.",
+  headline: "I study how the Sun\nshapes the cosmic rays\nthat reach Earth.",
 
   // The sentence under the headline.
   lead: "Using more than a decade of AMS-02 data from the International Space Station, I measure, model and forecast how the cosmic-ray flux changes with solar activity.",
@@ -54,7 +54,8 @@ window.SITE = {
     ]
   },
 
-  /* Research topics. Each one becomes a tab.
+  /* Research topics. Each one becomes a block on the home page.
+     - tab: the short name, used on the block, the filters and the tags.
      - figure: path to an image (e.g. "images/research/modulation.png"); leave "" for no figure.
      - keywords: words in a paper title that put it in this topic automatically.
      - include / exclude: bib keys to force into or out of this topic. */

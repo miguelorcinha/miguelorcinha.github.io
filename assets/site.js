@@ -159,7 +159,7 @@
   /* ------------------------------------------------------------------ */
   const PAGE = document.body.dataset.page || "home";
   let PUBS = [], TALKS = [];
-  const state = { kind: "all", topic: "all", who: "own", tab: topicKeys[0], talkType: "all" };
+  const state = { kind: "all", topic: "all", who: "own", talkType: "all" };
 
   function authorLine(p, max = 10) {
     if (p.collab) return "<b>AMS Collaboration</b>";
@@ -180,73 +180,82 @@
 
   /* Header bar and footer, shared by every page. */
   function renderChrome() {
-    const nav = [["home", "Research", "index.html#research"], ["publications", "Publications", "publications.html"], ["talks", "Talks", "talks.html"], ["about", "About", "about.html"]];
+    const nav = [["publications", "Publications", "publications.html"], ["talks", "Talks", "talks.html"], ["about", "About", "about.html"]];
     if (SITE.cv) nav.push(["cv", "CV", SITE.cv]);
-    $("site-bar").innerHTML = `<a class="brand" href="index.html">${esc(SITE.name)}<br>${esc(SITE.brandLabel || "")}</a>
-      <nav aria-label="Pages">${nav.map(([k, l, h]) => `<a href="${esc(h)}"${k === PAGE && k !== "home" ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
+    const brand = `<a class="brand" href="index.html">${esc(SITE.name)}</a>`;
+    const menu = `<nav aria-label="Pages">${nav.map(([k, l, h]) => `<a href="${esc(h)}"${k === PAGE ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
+    $("site-bar").innerHTML = PAGE === "home" ? brand + menu : `<div class="block dark brand-block">${brand}</div><div class="block g1 nav-block">${menu}</div>`;
     const mail = (Array.isArray(SITE.email) ? SITE.email : [SITE.email]).filter(Boolean).join("\u0040");
     const links = SITE.links.filter((l) => l.url).map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("");
     const d = new Date(document.lastModified);
     const updated = isNaN(d) ? "" : "<br>Updated " + d.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-    $("site-footer").innerHTML = `${mail.includes("@") ? `<p class="mail"><a href="mailto:${esc(mail)}">${esc(mail)}</a></p>` : ""}
-      <div class="grid"><p class="side">Perugia, Italy${updated}</p><nav class="wide links" aria-label="Profiles">${links}</nav></div>`;
-  }
-
-  /* The Sun and its Parker spiral. In a steady solar wind the field line leaving the Sun at angle a0
-     follows r = c (a0 - angle), an Archimedean spiral. Each arm is the area between two such lines. */
-  const SUN = {   // viewBox height, then the Sun's x, y and radius
-    home: [893, 1150, 400, 118], publications: [460, 1290, 150, 84], talks: [460, 960, 250, 84], about: [460, 1130, 330, 84]
-  };
-  function renderSun() {
-    const [H, x, y, r0] = SUN[PAGE] || SUN.about, ARMS = 9, FILL = 0.46, C = 420, R = 1700, STEPS = 90;
-    const at = (r, a0) => { const a = a0 - r / C; return (Math.cos(a) * r).toFixed(0) + " " + (Math.sin(a) * r).toFixed(0); };
-    let d = "";
-    for (let k = 0; k < ARMS; k++) {
-      const a0 = k * 2 * Math.PI / ARMS, a1 = a0 + FILL * 2 * Math.PI / ARMS, out = [], back = [];
-      for (let i = 0; i <= STEPS; i++) { out.push(at(R * i / STEPS, a0)); back.unshift(at(R * i / STEPS, a1)); }
-      d += "M" + out.concat(back).join("L") + "Z";
-    }
-    $("sun").innerHTML = `<svg viewBox="0 0 1440 ${H}" preserveAspectRatio="xMaxYMid slice"><g class="pos" transform="translate(${x} ${y})" style="--x:${x};--y:${y}"><g class="arms"><path d="${d}"/></g><circle r="${r0}"/></g></svg>`;
-    // Stop turning when the header is scrolled out of view.
-    if (window.IntersectionObserver) new IntersectionObserver(([e]) => e.target.classList.toggle("paused", !e.isIntersecting)).observe($("sun"));
+    $("site-footer").innerHTML = `<p class="side"><b>${esc(SITE.name)}</b><br>Perugia, Italy${updated}</p>
+      <p class="mail">${mail.includes("@") ? `<a href="mailto:${esc(mail)}">${esc(mail)}</a>` : ""}</p>
+      <nav class="links" aria-label="Profiles">${links}</nav>`;
   }
 
   /* Text from content/config.js. */
   function fill() {
     const about = SITE.about || {};
     const aff = SITE.affiliations.map(esc).join("<br>");
-    if ($("headline")) $("headline").innerHTML = rich(SITE.headline || SITE.name).replace(/\n/g, "<br>");
+    if ($("headline")) $("headline").innerHTML = rich(SITE.headline || SITE.name).replace(/\n/g, " <br>");
     if ($("lead")) $("lead").innerHTML = rich(SITE.lead);
     if ($("affiliations")) $("affiliations").innerHTML = aff;
+    if ($("role")) $("role").textContent = SITE.role || "";
+    if ($("face")) { if (about.photo) $("face").src = about.photo; else $("face").hidden = true; }
     if ($("about-text")) $("about-text").innerHTML = (about.paragraphs || []).map((p) => `<p>${rich(p)}</p>`).join("");
     if ($("about-photo")) { if (about.photo) $("about-photo").src = about.photo; else $("about-photo").hidden = true; }
   }
 
-  /* Home page: research topics. */
-  function renderTabs() {
-    $("tabs").innerHTML = topicKeys.map((k) =>
-      `<button role="tab" id="tab-${k}" data-k="${k}" aria-selected="${state.tab === k}" aria-controls="panel" tabindex="${state.tab === k ? 0 : -1}">${esc(SITE.topics[k].tab)}</button>`).join("");
-    const t = SITE.topics[state.tab], n = PUBS.filter((p) => p.topics.includes(state.tab)).length;
-    $("panel").setAttribute("aria-labelledby", "tab-" + state.tab);
-    $("panel").innerHTML = `<div class="topic"><h3>${esc(t.title)}</h3><p>${rich(t.text)}</p>
-        ${n ? `<p><a class="strong" href="publications.html#${state.tab}">${n} ${n === 1 ? "publication" : "publications"} on this topic</a></p>` : ""}</div>
-      ${t.figure ? `<figure><a class="zoom" href="${esc(t.figure)}" title="Click to enlarge"><img src="${esc(t.figure)}" alt="${esc(t.caption || t.title)}"></a><figcaption>${esc(t.caption || "")}</figcaption></figure>` : ""}`;
+  /* Home page: one block per research topic, and the newest paper in the yellow block. */
+  const TOPIC_COLOURS = ["g1", "dark", "sand", "g2"];
+  function renderTopics() {
+    $("research").innerHTML = topicKeys.map((k, i) => {
+      const t = SITE.topics[k], n = PUBS.filter((p) => p.topics.includes(k)).length;
+      return `<article class="block topic ${TOPIC_COLOURS[i % TOPIC_COLOURS.length]}"><h3>${esc(t.tab)}</h3><div>
+        <div><p>${rich(t.text)}</p>${n ? `<p><a class="strong" href="publications.html#${k}">${n} ${n === 1 ? "publication" : "publications"}</a></p>` : ""}</div>
+        ${t.figure ? `<figure><a class="zoom" href="${esc(t.figure)}" title="Click to enlarge" data-caption="${esc(t.caption || "")}"><img src="${esc(t.figure)}" alt="${esc(t.caption || t.title)}"></a></figure>` : ""}</div></article>`;
+    }).join("");
+  }
+  const myPapers = () => PUBS.filter((p) => !p.collab && p.kind !== "software");
+  function renderLatest() {
+    const p = myPapers()[0];
+    if (!p) return;
+    if (mainLink(p)) $("latest").href = mainLink(p);
+    $("latest").innerHTML = `<span>Latest paper</span><span><b>${esc(p.title)}</b>${p.venue}${p.inpress ? ", in press" : ""}</span>`;
   }
 
   /* Lists, grouped by year. */
   function yearList(items, year, row) {
     const by = {};
     items.forEach((p) => (by[year(p)] = by[year(p)] || []).push(p));
-    return Object.keys(by).sort().reverse().map((y) => `<section class="grid year"><h2 class="side">${esc(y)}</h2><ul class="wide">${by[y].map(row).join("")}</ul></section>`).join("");
+    return Object.keys(by).sort().reverse().map((y) => `<section class="grid year" id="y${esc(y)}"><h2 class="side">${esc(y)}</h2><ul class="wide">${by[y].map(row).join("")}</ul></section>`).join("");
   }
   function pubItem(p) {
     const title = mainLink(p) ? `<a href="${esc(mainLink(p))}">${esc(p.title)}</a>` : esc(p.title);
     const tags = PAGE === "publications" ? p.topics.map((t) => `<button data-key="topic" data-v="${t}">${esc(SITE.topics[t].tab)}</button>`).join("") : "";
-    return `<li><h3>${title}</h3><p>${authorLine(p)}</p><p class="venue">${p.venue}${p.inpress ? ", in press" : ""}</p><p class="extra">${linkButtons(p)}${tags}</p></li>`;
+    return `<li><div><h3>${title}</h3><p class="authors">${authorLine(p)}</p>${tags ? `<p class="extra">${tags}</p>` : ""}</div>
+      <div><p>${p.venue}${p.inpress ? ", in press" : ""}</p><p class="extra">${linkButtons(p)}</p></div></li>`;
   }
   function renderRecent() {
-    const list = PUBS.filter((p) => !p.collab && p.kind !== "software").slice(0, SITE.recentShown || 4);
+    const list = myPapers().slice(0, SITE.recentShown || 4);
     $("recent").innerHTML = yearList(list, (p) => p.year, pubItem);
+  }
+
+  // Bars with the number of entries per year. A click scrolls to that year.
+  function renderBars(items, year) {
+    const n = {};
+    items.forEach((p) => { n[year(p)] = (n[year(p)] || 0) + 1; });
+    const years = Object.keys(n).map(Number).filter(Boolean), first = Math.min(...years), last = Math.max(...years), top = Math.max(...Object.values(n));
+    $("bars").hidden = !years.length;
+    if (!years.length) return;
+    let out = "";
+    for (let y = first; y <= last; y++) {
+      const bar = `<i style="--v:${(n[y] || 0) / top}"></i>${String(y).slice(2)}`;
+      out += n[y] ? `<a data-year="${y}" href="#y${y}" title="${y}: ${entries(n[y])}" aria-label="${y}: ${entries(n[y])}">${bar}</a>` : `<span aria-hidden="true">${bar}</span>`;
+    }
+    $("bars").style.setProperty("--n", last - first + 1);
+    $("bars").innerHTML = out;
   }
 
   function chips(el, key, list) {
@@ -258,6 +267,7 @@
     chips($("f-kind"), "kind", [["all", "All types"]].concat(Object.keys(KIND).filter((k) => PUBS.some((p) => p.kind === k)).map((k) => [k, KIND[k]])));
     const list = PUBS.filter((p) => (state.who === "all" || p.collab === (state.who === "ams")) && (state.kind === "all" || p.kind === state.kind) && (state.topic === "all" || p.topics.includes(state.topic)));
     $("count").textContent = entries(list.length);
+    renderBars(list, (p) => p.year);
     $("publist").innerHTML = yearList(list, (p) => p.year, pubItem);
   }
 
@@ -266,8 +276,9 @@
     chips($("f-talk"), "talkType", [["all", "All"]].concat(Object.keys(TALK_TYPES).filter((k) => TALKS.some((t) => t.type === k)).map((k) => [k, TALK_TYPES[k][1]])));
     const list = TALKS.filter((t) => state.talkType === "all" || t.type === state.talkType);
     $("count").textContent = entries(list.length);
-    $("talklist").innerHTML = yearList(list, (t) => t.date.slice(0, 4), (t) => `<li><h3>${t.url ? `<a href="${esc(t.url)}">${esc(t.title)}</a>` : esc(t.title)}</h3>
-      <p>${esc(t.event)}${t.place ? ", " + esc(t.place) : ""}, ${esc(fmtDate(t.date))}</p><p class="venue">${esc((TALK_TYPES[t.type] || [t.type])[0])}</p></li>`);
+    renderBars(list, (t) => t.date.slice(0, 4));
+    $("talklist").innerHTML = yearList(list, (t) => t.date.slice(0, 4), (t) => `<li><div><h3>${t.url ? `<a href="${esc(t.url)}">${esc(t.title)}</a>` : esc(t.title)}</h3>
+      <p class="authors">${esc(t.event)}${t.place ? ", " + esc(t.place) : ""}</p></div><div><p>${esc((TALK_TYPES[t.type] || [t.type])[0])}</p><p>${esc(fmtDate(t.date))}</p></div></li>`);
   }
   function fmtDate(d) {
     const x = new Date(d.slice(0, 10) + (d.length <= 7 ? "-01" : ""));
@@ -278,8 +289,8 @@
   /* Clicks and keys                                                      */
   /* ------------------------------------------------------------------ */
   document.addEventListener("click", (e) => {
-    const tab = e.target.closest("#tabs button");
-    if (tab) { state.tab = tab.dataset.k; renderTabs(); $("tab-" + state.tab).focus(); return; }
+    const y = e.target.closest("a[data-year]");   // scroll without changing the address, which holds the topic filter
+    if (y) { e.preventDefault(); $("y" + y.dataset.year).scrollIntoView(); return; }
     const b = e.target.closest("button[data-key]");
     if (!b) return;
     const { key, v } = b.dataset;
@@ -288,13 +299,6 @@
     // The list was redrawn: keep the keyboard focus on the filter that was used.
     const again = document.querySelector(`.chip[data-key="${key}"][data-v="${v}"]`);
     if (again) again.focus({ preventScroll: b.classList.contains("chip") });
-  });
-  if ($("tabs")) $("tabs").addEventListener("keydown", (e) => {
-    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    state.tab = topicKeys[(topicKeys.indexOf(state.tab) + step + topicKeys.length) % topicKeys.length];
-    renderTabs(); $("tab-" + state.tab).focus();
   });
 
   /* ------------------------------------------------------------------ */
@@ -332,7 +336,7 @@
       const img = a.querySelector("img");
       const d = document.createElement("dialog");
       d.className = "lightbox";
-      d.innerHTML = `<img src="${esc(a.getAttribute("href"))}" alt="${esc(img ? img.alt : "")}"><p class="cap">Click anywhere or press Esc to close</p>`;
+      d.innerHTML = `<img src="${esc(a.getAttribute("href"))}" alt="${esc(img ? img.alt : "")}"><p class="cap">${esc(a.dataset.caption || "Click anywhere or press Esc to close")}</p>`;
       d.addEventListener("click", () => d.close());
       d.addEventListener("close", () => d.remove());
       document.body.appendChild(d);
@@ -341,19 +345,18 @@
   }
 
   renderChrome();
-  renderSun();
   fill();
   lightbox();
   analytics();
-  if ($("tabs")) renderTabs();
+  if ($("research")) renderTopics();
 
-  const needPubs = $("tabs") || $("publist") || $("recent"), needTalks = $("talklist");
+  const needPubs = $("publist") || $("recent"), needTalks = $("talklist");
   Promise.all([needPubs ? load(BIB_FILES.pubs) : [], needTalks ? load(BIB_FILES.talks) : []]).then(([pubs, talks]) => {
     const mine = (e) => (e.keywords || "").split(/[,;]\s*/).map((s) => s.trim()).includes(KEYWORD);
     PUBS = pubs.filter(mine).map(toPub).filter(Boolean).sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : 0));
     TALKS = talks.filter(mine).map(toTalk).filter(Boolean).sort((a, b) => (b.date > a.date ? 1 : -1));
-    if ($("tabs")) renderTabs();
-    if ($("recent")) renderRecent();
+    if ($("research")) renderTopics();
+    if ($("recent")) { renderLatest(); renderRecent(); }
     if ($("publist")) { topicFromHash(); renderPubs(); addEventListener("hashchange", () => { topicFromHash(); renderPubs(); }); }
     if ($("talklist")) renderTalks();
   }).catch((err) => {
