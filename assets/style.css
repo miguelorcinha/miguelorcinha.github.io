@@ -69,14 +69,16 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
 #latest b { display: block; font-size: calc(30px * var(--display)); line-height: 1.05; letter-spacing: -.02em; }
 
 /* Home: research topics */
-.topic { grid-column: span 6; min-height: 330px; }
+.topic { grid-column: span 6; justify-content: flex-start; gap: 28px; }
 .topic h3 { font-size: calc(34px * var(--display)); line-height: 1; letter-spacing: -.03em; }
-.topic > div { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; align-items: end; }
+/* The plot sits at the top right, level with the first line, and the text wraps around it. */
+.topic > div { display: flow-root; }
+.topic figure { float: right; max-width: 50%; margin: 4px 0 12px 20px; }
 .topic p { font-size: 15px; }
 .topic p + p { padding-top: 12px; }
 .zoom { display: block; cursor: zoom-in; }
 /* "multiply" lets the block's colour show through the white of a plot. */
-.zoom img { display: block; width: 100%; height: auto; max-height: 280px; object-fit: contain; object-position: right bottom; mix-blend-mode: multiply; }
+.zoom img { display: block; max-width: 100%; max-height: 300px; mix-blend-mode: multiply; }
 .dark .zoom img, .zoom img[src*="_clear"] { mix-blend-mode: normal; }   /* plots that are already transparent */
 
 /* Page titles */
@@ -145,8 +147,8 @@ footer .links { grid-column: 9 / 13; columns: 2; column-gap: 24px; }
   #latest b { font-size: calc(24px * var(--display)); }
   #role { font-size: calc(44px * var(--display)); }
   #latest { min-height: 180px; }
-  .topic { min-height: 0; }
-  .topic > div { grid-template-columns: minmax(0, 1fr); }
+  .topic > div { display: flex; flex-direction: column-reverse; gap: 16px; }
+  .topic figure { max-width: none; margin: 0; }
   .zoom img { max-height: none; }
   .title { padding-block: 40px 28px; }
   .filters, .about, footer, .more { row-gap: 20px; }
