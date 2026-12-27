@@ -7,7 +7,7 @@ Personal academic website of Miguel Reis Orcinha. It is plain HTML, CSS and Java
 | What | File |
 |---|---|
 | All the text (About page, affiliations, links, research topics) | `content/config.js` |
-| Publications and talks | `bib/*.bib`, copied from the CV. Only entries with the `ORCINHA` keyword are shown. |
+| Publications and talks | `bib/*.bib`, copied from the CV, keeping only entries with the `ORCINHA` keyword. |
 | Colours, font and headline size | the top of `assets/style.css`. The font, Hanken Grotesk, is in `assets/fonts/`. |
 | Pages | `index.html` (home), `about.html`, `publications.html`, `talks.html`. The header bar and footer are shared and drawn by `assets/site.js`. |
 | The code that reads the .bib files and draws the page | `assets/site.js` (you shouldn't need to touch it) |
@@ -17,7 +17,7 @@ Personal academic website of Miguel Reis Orcinha. It is plain HTML, CSS and Java
 
 ## Common updates
 
-- **A new paper or talk:** add it to the CV .bib file as usual, then copy the updated file over the one in `bib/`. It appears on the site automatically, sorted by date.
+- **A new paper or talk:** add it to the CV .bib file as usual, then copy the entry into the same file in `bib/`. Copy only entries with the `ORCINHA` keyword, because everything in `bib/` can be read online. It appears on the site automatically, sorted by date.
 - **How topic tags work:** they are not stored in the .bib files. The site tags a paper with a research topic when its title contains one of that topic's `keywords` in `content/config.js`. AMS Collaboration papers are always tagged "AMS fluxes", and `alsoFrom: ["variability"]` makes every Time variability paper an AMS fluxes paper too. A paper can have several tags.
 - **A new research topic:** copy one of the blocks under `topics:` in `content/config.js` and give it a new name.
 - **A paper is in the wrong research topic:** add its bib key to that topic's `include` or `exclude` list in `content/config.js`.
@@ -29,7 +29,7 @@ Personal academic website of Miguel Reis Orcinha. It is plain HTML, CSS and Java
 - **The bars on Publications and Talks:** they count the entries listed per year, and clicking one jumps to that year.
 - **A new CV PDF:** put it in `files/` and update `cv:` in `content/config.js`.
 
-Rules the site applies: proceedings are shown only when your name is in the author list, AMS Collaboration papers are hidden until the visitor turns them on, and the Talks page lists only talks where you are the first author, collaboration meetings included (they have their own filter).
+Rules the site applies: proceedings are shown only when your name is in the author list, theses you supervised are listed with their supervisors and left out of "My papers", AMS Collaboration papers are hidden until the visitor turns them on, and the Talks page lists only talks where you are the first author, collaboration meetings included (they have their own filter).
 
 ## Visitor statistics
 

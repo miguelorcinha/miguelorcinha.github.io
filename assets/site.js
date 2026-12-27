@@ -128,8 +128,14 @@
     if (kind === "proceedings") venue = `<i>${esc(tex(e.booktitle))}</i>${e.series ? ", " + esc(tex(e.series)) : ""}${e.volume ? " " + esc(e.volume) : ""}${e.pages ? ", " + esc(tex(e.pages)) : ""}`;
     if (kind === "thesis") venue = `<i>${esc(thesisLabel(e))}</i>, ${esc(tex(e.institution || e.school))}`;
     if (kind === "software") venue = `<i>${esc(tex(e.type_field || ""))}</i>${e.publisher ? ", " + esc(tex(e.publisher)) : ""}${e.version ? ", version " + esc(e.version) : ""}`;
+    // a student's thesis that I supervised: name the supervisors and keep it out of "My papers"
+    const supervised = kind === "thesis" && !au.some((a) => ME.test(a));
+    if (supervised && e.supervisor) {
+      const sup = authors(e.supervisor);
+      venue += `. Supervisor${sup.length > 1 ? "s" : ""}: ` + sup.map((x) => (ME.test(x) ? "<b>" + MY_NAME + "</b>" : esc(x))).join(", ");
+    }
     const p = {
-      key: e.key, kind, collab, authors: au,
+      key: e.key, kind, collab, supervised, authors: au,
       title: tex(e.title), date: e.date || e.year || "", year: (e.date || e.year || "").slice(0, 4),
       venue, doi: e.doi || "", arxiv: e.eprint && /arxiv/i.test(e.eprinttype || "arxiv") ? e.eprint : "",
       url: e.url || "", inpress: e.pubstate === "inpress"
@@ -219,7 +225,7 @@
         <div>${(t.text || "").split("\n").map((x) => `<p>${rich(x)}</p>`).join("")}${n ? `<p><a class="strong" href="publications.html#${k}">Related publications</a></p>` : ""}</div></div></article>`;
     }).join("");
   }
-  const myPapers = () => PUBS.filter((p) => !p.collab && p.kind !== "software");
+  const myPapers = () => PUBS.filter((p) => !p.collab && !p.supervised && p.kind !== "software");
   function renderLatest() {
     const p = myPapers()[0];
     if (!p) return;
@@ -267,7 +273,7 @@
     chips($("f-topic"), "topic", [["all", "All topics"]].concat(topicKeys.map((k) => [k, SITE.topics[k].tab])));
     chips($("f-who"), "who", [["all", "All authors"], ["own", "My papers"], ["ams", "AMS Collaboration"]]);
     chips($("f-kind"), "kind", [["all", "All types"]].concat(Object.keys(KIND).filter((k) => PUBS.some((p) => p.kind === k)).map((k) => [k, KIND[k]])));
-    const list = PUBS.filter((p) => (state.who === "all" || p.collab === (state.who === "ams")) && (state.kind === "all" || p.kind === state.kind) && (state.topic === "all" || p.topics.includes(state.topic)));
+    const list = PUBS.filter((p) => (state.who === "all" || (state.who === "ams" ? p.collab : !p.collab && !p.supervised)) && (state.kind === "all" || p.kind === state.kind) && (state.topic === "all" || p.topics.includes(state.topic)));
     $("count").textContent = entries(list.length);
     renderBars(list, (p) => p.year);
     $("publist").innerHTML = yearList(list, (p) => p.year, pubItem);
