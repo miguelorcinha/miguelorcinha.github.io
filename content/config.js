@@ -75,7 +75,7 @@ window.SITE = {
     variability: {
       tab: "Time variability",
       title: "Time variability of the galactic cosmic-ray flux",
-      text: "The cosmic-ray flux responds to solar activity with a delay of several months. I measure that time lag, its dependence on rigidity and solar cycle, and the periodicities in daily fluxes, using cross-correlation and spectral analysis.",
+      text: "The solar wind carries the Sun's magnetic field through the heliosphere, where it scatters cosmic rays and slows their way in. Their flux therefore follows the 11-year solar cycle in reverse, falling when the Sun is more active, with a delay of several months. On shorter scales it also varies as the Sun rotates, with periods of about 27, 13.5 and 9 days.\nI measure the time lag, its dependence on rigidity and solar cycle, and the periodicities in daily fluxes, using cross-correlation and spectral analysis.",
       figure: "images/research/wavelet_p_daily_inverted_light.webp",
       figureOnDark: "images/research/wavelet_p_daily_inverted.webp",
       caption: "Wavelet power of the AMS-02 daily proton flux in three rigidity bins, 2016–2017, with the 27-, 13.5- and 9-day periods marked.",
