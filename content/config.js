@@ -57,6 +57,7 @@ window.SITE = {
   /* Research topics. Each one becomes a block on the home page.
      - tab: the short name, used on the block, the filters and the tags.
      - figure: path to an image (e.g. "images/research/modulation.png"); leave "" for no figure.
+     - figureOnDark: optional version with white axes and no background, used when the block is dark (the second one).
      - keywords: words in a paper title that put it in this topic automatically.
      - include / exclude: bib keys to force into or out of this topic. */
   topics: {
@@ -75,6 +76,7 @@ window.SITE = {
       title: "Time variability of the galactic cosmic-ray flux",
       text: "The cosmic-ray flux responds to solar activity with a delay of several months. I measure that time lag, its dependence on rigidity and solar cycle, and the periodicities in daily fluxes, using cross-correlation and spectral analysis.",
       figure: "images/research/wavelet_p_daily_inverted_light.webp",
+      figureOnDark: "images/research/wavelet_p_daily_inverted.webp",
       caption: "Wavelet power of the AMS-02 daily proton flux in three rigidity bins, 2016–2017, with the 27-, 13.5- and 9-day periods marked.",
       keywords: ["time lag", "time-lag", "variab", "periodic", "temporal", "daily", "time structure", "solar cycle", "cross-correlation", "hourly"],
       include: [],
@@ -95,7 +97,7 @@ window.SITE = {
       tab: "Geomagnetic cutoff",
       title: "The geomagnetic cutoff and Earth's magnetic shadow",
       text: "Earth's magnetic field shields low Earth orbit: at each position and arrival direction, only particles above a cutoff rigidity get through. I compute this cutoff over the whole sky along any orbit, including Earth's magnetic shadow, the directions whose curved paths run into the planet. Along the orbit of the International Space Station from 1998 to 2026, the magnetic shadow raises the daily median cutoff by 9%. The results feed the exposure time of AMS flux measurements and estimates of the radiation dose in orbit.",
-      figure: "images/research/traced_cutoff_light.webp",
+      figure: "images/research/traced_cutoff_clear.webp",
       caption: "Traced proton cutoff at 408 km over the sky. Light red marks the magnetic shadow. From Orcinha et al., in preparation.",
       keywords: ["cutoff", "geomagnetic", "magnetic shadow", "transfer function"],
       include: ["orcinha2025_ecrsarxiv", "Pelosi2026"],   // ECRS 2024 proceeding and the PgLis paper

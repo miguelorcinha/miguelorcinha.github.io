@@ -212,9 +212,10 @@
   function renderTopics() {
     $("research").innerHTML = topicKeys.map((k, i) => {
       const t = SITE.topics[k], n = PUBS.filter((p) => p.topics.includes(k)).length;
-      return `<article class="block topic ${TOPIC_COLOURS[i % TOPIC_COLOURS.length]}"><h3>${esc(t.tab)}</h3><div>
+      const colour = TOPIC_COLOURS[i % TOPIC_COLOURS.length], fig = (colour === "dark" && t.figureOnDark) || t.figure;
+      return `<article class="block topic ${colour}"><h3>${esc(t.tab)}</h3><div>
         <div><p>${rich(t.text)}</p>${n ? `<p><a class="strong" href="publications.html#${k}">${n} ${n === 1 ? "publication" : "publications"}</a></p>` : ""}</div>
-        ${t.figure ? `<figure><a class="zoom" href="${esc(t.figure)}" title="Click to enlarge" data-caption="${esc(t.caption || "")}"><img src="${esc(t.figure)}" alt="${esc(t.caption || t.title)}"></a></figure>` : ""}</div></article>`;
+        ${fig ? `<figure><a class="zoom" href="${esc(fig)}" title="Click to enlarge" data-caption="${esc(t.caption || "")}"><img src="${esc(fig)}" alt="${esc(t.caption || t.title)}"></a></figure>` : ""}</div></article>`;
     }).join("");
   }
   const myPapers = () => PUBS.filter((p) => !p.collab && p.kind !== "software");
@@ -335,7 +336,7 @@
       e.preventDefault();
       const img = a.querySelector("img");
       const d = document.createElement("dialog");
-      d.className = "lightbox";
+      d.className = "lightbox" + (a.closest(".dark") ? " on-dark" : "");
       d.innerHTML = `<img src="${esc(a.getAttribute("href"))}" alt="${esc(img ? img.alt : "")}"><p class="cap">${esc(a.dataset.caption || "Click anywhere or press Esc to close")}</p>`;
       d.addEventListener("click", () => d.close());
       d.addEventListener("close", () => d.remove());
