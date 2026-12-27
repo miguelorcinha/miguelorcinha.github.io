@@ -63,7 +63,7 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
 .face { grid-column: 1 / 4; }
 .face img { display: block; width: 100%; height: 340px; object-fit: cover; object-position: 50% 25%; filter: grayscale(1) contrast(1.05); }
 .who { grid-column: 4 / 7; }
-#role { font-size: calc(clamp(20px, 2.1vw, 30px) * var(--display)); line-height: 1.05; letter-spacing: -.02em; }
+#role { font-size: calc(min(3.5vw, 62px) * var(--display)); line-height: .95; letter-spacing: -.03em; word-spacing: -.04em; }
 #latest { grid-column: 7 / 13; background: var(--hi); text-decoration: none; }
 #latest:hover { background: var(--dark); color: var(--on-dark); }
 #latest b { display: block; font-size: calc(30px * var(--display)); line-height: 1.05; letter-spacing: -.02em; }
@@ -142,7 +142,8 @@ footer .links { grid-column: 9 / 13; columns: 2; column-gap: 24px; }
   .say h1 { font-size: calc(clamp(34px, 10.4vw, 56px) * var(--display)); }
   .say br { display: none; }
   #lead { width: auto; margin: 0; align-self: flex-start; font-size: 18px; }
-  #latest b, #role { font-size: calc(24px * var(--display)); }
+  #latest b { font-size: calc(24px * var(--display)); }
+  #role { font-size: calc(44px * var(--display)); }
   #latest { min-height: 180px; }
   .topic { min-height: 0; }
   .topic > div { grid-template-columns: minmax(0, 1fr); }
