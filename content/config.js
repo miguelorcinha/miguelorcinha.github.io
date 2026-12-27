@@ -21,7 +21,7 @@ window.SITE = {
     "PhD, IST Lisbon"
   ],
 
-  cv: "files/cv_morcinha_20261112.pdf",
+  cv: "files/cv_morcinha_20261227.pdf",
 
   // Visitor counting with Cloudflare Web Analytics (free, no cookies).
   // Paste the token from your Cloudflare snippet here, the part after "token":
