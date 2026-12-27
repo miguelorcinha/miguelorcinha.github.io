@@ -56,6 +56,7 @@ window.SITE = {
 
   /* Research topics. Each one becomes a block on the home page.
      - tab: the short name, used on the block, the filters and the tags.
+     - text: \n starts a new paragraph.
      - figure: path to an image (e.g. "images/research/modulation.png"); leave "" for no figure.
      - figureOnDark: optional version with white axes and no background, used when the block is dark (the second one).
      - keywords: words in a paper title that put it in this topic automatically.
@@ -85,7 +86,7 @@ window.SITE = {
     ams: {
       tab: "AMS fluxes",
       title: "AMS-02 flux measurements",
-      text: "As a member of the AMS Collaboration I work on the time-resolved proton fluxes measured on the International Space Station, including daily fluxes and solar energetic particle (SEP) events.",
+      text: "AMS-02 is a particle detector that has been measuring cosmic rays from orbit since 2011. A flux tells us how many particles of a given type arrive per unit of area, solid angle, time and rigidity, which is their momentum divided by their charge. To obtain it, we count the particles identified by AMS-02 and correct for the exposure time and for the acceptance and efficiencies of the detector.\nAs a member of the AMS Collaboration I work on the time-resolved fluxes measured on the International Space Station, including proton fluxes and solar energetic particle (SEP) events.",
       figure: "images/research/comparison_e_p_light.webp",
       caption: "AMS-02 daily positron and proton fluxes at 1.00–1.71 GV, 2011–2021, and how closely they track each other.",
       keywords: ["ams", "alpha magnetic", "proton", "helium"],   // AMS Collaboration papers are always in this topic

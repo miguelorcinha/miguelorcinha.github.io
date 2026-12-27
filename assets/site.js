@@ -214,7 +214,7 @@
       const t = SITE.topics[k], n = PUBS.filter((p) => p.topics.includes(k)).length;
       const colour = TOPIC_COLOURS[i % TOPIC_COLOURS.length], fig = (colour === "dark" && t.figureOnDark) || t.figure;
       return `<article class="block topic ${colour}"><h3>${esc(t.tab)}</h3><div>
-        <div><p>${rich(t.text)}</p>${n ? `<p><a class="strong" href="publications.html#${k}">${n} ${n === 1 ? "publication" : "publications"}</a></p>` : ""}</div>
+        <div>${(t.text || "").split("\n").map((x) => `<p>${rich(x)}</p>`).join("")}${n ? `<p><a class="strong" href="publications.html#${k}">${n} ${n === 1 ? "publication" : "publications"}</a></p>` : ""}</div>
         ${fig ? `<figure><a class="zoom" href="${esc(fig)}" title="Click to enlarge" data-caption="${esc(t.caption || "")}"><img src="${esc(fig)}" alt="${esc(t.caption || t.title)}"></a></figure>` : ""}</div></article>`;
     }).join("");
   }
