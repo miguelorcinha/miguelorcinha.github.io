@@ -159,7 +159,7 @@
   /* ------------------------------------------------------------------ */
   const PAGE = document.body.dataset.page || "home";
   let PUBS = [], TALKS = [];
-  const state = { kind: "all", topic: "all", who: "own", talkType: "all" };
+  const state = { kind: "all", topic: "all", who: "all", talkType: "all" };
 
   function authorLine(p, max = 10) {
     if (p.collab) return "<b>AMS Collaboration</b>";
@@ -264,7 +264,7 @@
   }
   function renderPubs() {
     chips($("f-topic"), "topic", [["all", "All topics"]].concat(topicKeys.map((k) => [k, SITE.topics[k].tab])));
-    chips($("f-who"), "who", [["own", "My papers"], ["ams", "AMS Collaboration"], ["all", "Both"]]);
+    chips($("f-who"), "who", [["all", "All authors"], ["own", "My papers"], ["ams", "AMS Collaboration"]]);
     chips($("f-kind"), "kind", [["all", "All types"]].concat(Object.keys(KIND).filter((k) => PUBS.some((p) => p.kind === k)).map((k) => [k, KIND[k]])));
     const list = PUBS.filter((p) => (state.who === "all" || p.collab === (state.who === "ams")) && (state.kind === "all" || p.kind === state.kind) && (state.topic === "all" || p.topics.includes(state.topic)));
     $("count").textContent = entries(list.length);
