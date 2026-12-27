@@ -11,65 +11,58 @@
   <meta property="og:title" content="Miguel Reis Orcinha · Astroparticle physicist">
   <meta property="og:description" content="Miguel Reis Orcinha, astroparticle physicist at INFN Perugia and member of the AMS-02 Collaboration. Solar modulation and time variability of galactic cosmic rays.">
   <meta property="og:url" content="https://miguelorcinha.github.io/">
-  <meta property="og:image" content="https://miguelorcinha.github.io/images/portrait.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://miguelorcinha.github.io/images/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#10161a">
+  <meta name="theme-color" content="#e3000f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=Lato:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800;900&display=swap">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="home">
 
-  <!-- ============ HERO ============ -->
   <header class="hero">
-    <canvas id="sky" aria-hidden="true"></canvas>
-    <div class="inner pad">
-      <div class="bar" id="site-bar"></div>
-      <div class="hero-main">
-        <div class="eyebrow" data-site="eyebrow"></div>
-        <h1 class="headline" id="headline"></h1>
-        <p class="lead" id="lead"></p>
-        <div class="cta">
-          <a class="btn primary" href="#research">See my research</a>
-          <a class="btn" href="publications.html">Publications</a>
-          <a class="btn" href="about.html">About me</a>
-        </div>
-      </div>
-      <div class="aff" id="affiliations"></div>
-    </div>
+    <div class="sun" id="sun" aria-hidden="true"></div>
+    <div class="grid bar" id="site-bar"></div>
+    <h1 id="headline"></h1>
   </header>
 
   <main>
-    <!-- ============ RESEARCH ============ -->
-    <section class="s pad" id="research">
-      <div class="inner">
-        <h2>Research</h2>
-        <p class="sub" data-site="researchIntro"></p>
-        <div class="tabs" role="tablist" id="tabs" aria-label="Research topics"></div>
-        <div id="panel"></div>
+    <section class="grid intro">
+      <p class="side strong" id="affiliations"></p>
+      <p class="wide lead" id="lead"></p>
+    </section>
+
+    <section id="research">
+      <h2 class="big">Research</h2>
+      <div class="grid research">
+        <div id="tabs" role="tablist" aria-label="Research topics" aria-orientation="vertical"></div>
+        <div id="panel" role="tabpanel"></div>
       </div>
     </section>
 
-    <!-- ============ RECENT PUBLICATIONS ============ -->
-    <section class="s pad" id="latest">
-      <div class="inner">
-        <div class="shead"><h2>Recent publications</h2><a class="seeall" href="publications.html">All publications →</a></div>
-        <div class="ylist" id="recent"></div>
-        <p class="morelinks"><a class="seeall" href="talks.html">Talks and posters →</a></p>
+    <section id="latest">
+      <h2 class="big">Recent papers</h2>
+      <div class="list" id="recent"></div>
+      <div class="grid">
+        <nav class="wide more" aria-label="More">
+          <a href="publications.html">All publications</a>
+          <a href="talks.html">Talks and posters</a>
+          <a href="about.html">About me</a>
+        </nav>
       </div>
     </section>
   </main>
 
   <!-- Header bar and footer are filled in by assets/site.js, so they are edited in one place. -->
-  <footer class="pad" id="site-footer"></footer>
+  <footer id="site-footer"></footer>
 
-  <noscript><p class="pad">This site needs JavaScript to list publications and talks. My CV is at <a href="files/cv_morcinha_20261112.pdf">files/cv_morcinha_20261112.pdf</a>.</p></noscript>
+  <noscript><p>This site needs JavaScript to list publications and talks. My CV is at <a href="files/cv_morcinha_20261112.pdf">files/cv_morcinha_20261112.pdf</a>.</p></noscript>
 
   <script src="content/config.js"></script>
   <script src="assets/site.js"></script>

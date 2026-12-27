@@ -11,47 +11,43 @@
   <meta property="og:title" content="Publications · Miguel Reis Orcinha">
   <meta property="og:description" content="Journal articles, conference proceedings, theses and software by Miguel Reis Orcinha.">
   <meta property="og:url" content="https://miguelorcinha.github.io/publications.html">
-  <meta property="og:image" content="https://miguelorcinha.github.io/images/portrait.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://miguelorcinha.github.io/images/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#10161a">
+  <meta name="theme-color" content="#e3000f">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=Lato:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800;900&display=swap">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="publications">
 
-  <header class="hero compact">
-    <canvas id="sky" aria-hidden="true"></canvas>
-    <div class="inner pad">
-      <div class="bar" id="site-bar"></div>
-      <div class="hero-main">
-        <h1>Publications</h1>
-        <p class="lead">Journal articles, conference proceedings, theses and software, newest first. AMS Collaboration papers are hidden until you include them.</p>
-      </div>
-    </div>
+  <header class="hero band">
+    <div class="sun" id="sun" aria-hidden="true"></div>
+    <div class="grid bar" id="site-bar"></div>
+    <h1>Publications</h1>
   </header>
 
   <main>
-    <section class="s pad" id="publications">
-      <div class="inner">
-        <div class="filters" id="f-kind" aria-label="Filter by type"></div>
-        <div class="filters" id="f-topic" aria-label="Filter by topic"></div>
-        <div class="count" id="count" aria-live="polite">Loading publications…</div>
-        <div class="ylist" id="publist"></div>
+    <div class="grid filters">
+      <p class="side strong" id="count" aria-live="polite">Loading publications…</p>
+      <div class="wide">
+        <div class="chips" id="f-topic" role="group" aria-label="Filter by topic"></div>
+        <div class="chips" id="f-who" role="group" aria-label="Filter by author"></div>
+        <div class="chips" id="f-kind" role="group" aria-label="Filter by type"></div>
       </div>
-    </section>
+    </div>
+    <div class="list" id="publist"></div>
   </main>
 
   <!-- Header bar and footer are filled in by assets/site.js, so they are edited in one place. -->
-  <footer class="pad" id="site-footer"></footer>
+  <footer id="site-footer"></footer>
 
-  <noscript><p class="pad">This site needs JavaScript to list publications and talks. My CV is at <a href="files/cv_morcinha_20261112.pdf">files/cv_morcinha_20261112.pdf</a>.</p></noscript>
+  <noscript><p>This site needs JavaScript to list publications and talks. My CV is at <a href="files/cv_morcinha_20261112.pdf">files/cv_morcinha_20261112.pdf</a>.</p></noscript>
 
   <script src="content/config.js"></script>
   <script src="assets/site.js"></script>

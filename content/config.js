@@ -7,19 +7,18 @@
 window.SITE = {
   name: "Miguel Reis Orcinha",
   brandLabel: "Astroparticle physics",   // small line under your name in the header
-  eyebrow: "Astroparticle physics · Heliosphere · Space weather",
 
-  // The big headline on the home page. Wrap one word in *stars* to colour it.
-  headline: "I study how the Sun *shapes* the cosmic rays that reach Earth.",
+  // The big headline on the home page. \n starts a new line.
+  headline: "I study how\nthe Sun shapes\nthe cosmic rays\nthat reach Earth.",
 
   // The sentence under the headline.
   lead: "Using more than a decade of AMS-02 data from the International Space Station, I measure, model and forecast how the cosmic-ray flux changes with solar activity.",
 
-  // Affiliations under the hero.
+  // Affiliations, next to the lead and under the photo on the About page.
   affiliations: [
-    "Postdoc · INFN Perugia",
-    "Member · AMS-02 Collaboration",
-    "PhD · IST Lisbon"
+    "Postdoc, INFN Perugia",
+    "Member, AMS-02 Collaboration",
+    "PhD, IST Lisbon"
   ],
 
   cv: "files/cv_morcinha_20261112.pdf",
@@ -45,7 +44,6 @@ window.SITE = {
   // The About page (about.html, linked as "About" in the top bar).
   // Each string in `paragraphs` becomes one paragraph.
   about: {
-    tagline: "Astroparticle physicist",
     photo: "images/portrait.jpg",
     paragraphs: [
       "Every second, particles from far beyond the Solar System arrive near Earth after a long journey through the Galaxy. The last stretch of that journey, through the Sun's heliosphere and Earth's magnetic field, changes how many of them reach us, and working out how and why is what gets me excited about physics.",
@@ -56,10 +54,8 @@ window.SITE = {
     ]
   },
 
-  researchIntro: "Four connected lines of work, from measuring the flux to predicting it.",
-
   /* Research topics. Each one becomes a tab.
-     - figure: path to an image (e.g. "images/research/modulation.png"); leave "" to show the built-in sketch.
+     - figure: path to an image (e.g. "images/research/modulation.png"); leave "" for no figure.
      - keywords: words in a paper title that put it in this topic automatically.
      - include / exclude: bib keys to force into or out of this topic. */
   topics: {
@@ -106,7 +102,6 @@ window.SITE = {
     }
   },
 
-  // How many papers each research tab lists, and how many recent papers the home page shows.
-  papersPerTopic: 4,
-  recentShown: 3
+  // How many recent papers the home page shows.
+  recentShown: 4
 };
